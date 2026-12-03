@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>LifeDots — Your Life, In One Picture</title>
+    <meta name="description" content="LifeDots turns your date of birth into a life calendar of about 4,000 dots — one for every week of your life. See the weeks you've lived in gold, your life in numbers, milestone dates like your 10,000th day and 1-billionth second, and download a poster of your life in dots." />
+    <meta name="keywords" content="life calendar, weeks of life, 4000 weeks, life in dots, memento mori calendar, days old calculator, 10000th day, life poster" />
+    <meta name="author" content="LifeDots" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d0c0a" />
+    <!-- Social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LifeDots" />
+    <meta property="og:title" content="LifeDots — Your Life, In One Picture" />
+    <meta property="og:description" content="A lifetime is about 4,000 weeks. Enter your date of birth and see yours — the weeks behind you in gold, and every week still waiting." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="LifeDots — Your Life, In One Picture" />
+    <meta name="twitter:description" content="A lifetime is about 4,000 weeks. Enter your date of birth and see yours — the weeks behind you in gold, and every week still waiting." />
+    <!--
+      GOOGLE ADSENSE — READY, NOT YET ACTIVE.
+      No publisher ID has been issued for this site, so no ad code runs yet.
+      After AdSense approval, add Google's adsbygoogle.js loader tag here
+      (the one issued in the AdSense account, with the real ca-pub ID —
+      never invent one), then replace each .ad-slot placeholder in the
+      body with a real ad unit using that same publisher ID and a real
+      ad-slot ID from the account. Also publish an ads.txt file at the
+      domain root with the google.com / pub / DIRECT / f08c47fec0942fa0
+      line exactly as AdSense provides it.
+    -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "LifeDots",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any (web browser)",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "LifeDots turns a date of birth into a life calendar of about 4,000 dots — one per week of life — with life statistics, milestone dates and a downloadable poster, all calculated in the browser."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How many weeks are in a lifetime?", "acceptedAnswer": { "@type": "Answer", "text": "An 80-year life holds about 4,160 weeks — 52 weeks for each year. That is the idea behind the often-quoted figure of roughly 4,000 weeks in a human life." } },
+        { "@type": "Question", "name": "Is my date of birth stored or sent anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation happens in your own browser on your own device. Your date of birth is never sent to a server, saved in a database, or shared with anyone." } },
+        { "@type": "Question", "name": "How are the heartbeats, breaths and sleep numbers worked out?", "acceptedAnswer": { "@type": "Answer", "text": "They are honest averages: 72 heartbeats a minute, 12 breaths a minute, and about a third of each day asleep. Your calendar, your day counts and your milestone dates are exact; the body statistics are estimates based on those published averages." } },
+        { "@type": "Question", "name": "What is my 10,000th day?", "acceptedAnswer": { "@type": "Answer", "text": "It is the day you turn 10,000 days old — it falls shortly after your 27th birthday. LifeDots works out the exact date from your date of birth and counts down to it." } },
+        { "@type": "Question", "name": "Can I change the lifespan the calendar shows?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The entry form lets you draw the calendar over 70, 80, 90 or 100 years. The picture changes, but your lived dots stay exactly the same." } },
+        { "@type": "Question", "name": "Is LifeDots free to use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The calendar, the statistics, the milestones and the downloadable poster are all free, with no sign-up." } }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #faf7f1;
+        --surface: #ffffff;
+        --ink: #1c1a16;
+        --ink-soft: #5c564a;
+        --gold: #a97e1f;
+        --gold-bright: #c99b2d;
+        --gold-dot: #b8892a;
+        --dot-empty: rgba(28, 26, 22, 0.14);
+        --line: rgba(28, 26, 22, 0.12);
+        --field: #ffffff;
+        --error: #b3352b;
+        --shadow: 0 18px 40px rgba(60, 48, 16, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d0c0a;
+          --surface: #161410;
+          --ink: #f2ecdf;
+          --ink-soft: #b3ab99;
+          --gold: #d9ab3c;
+          --gold-bright: #eec25e;
+          --gold-dot: #d9ab3c;
+          --dot-empty: rgba(242, 236, 223, 0.13);
+          --line: rgba(242, 236, 223, 0.12);
+          --field: #1d1a15;
+          --error: #ff8a7a;
+          --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Outfit", system-ui, sans-serif;
+        font-weight: 300;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 72px; }
+
+      /* ---------- Hero / entry ---------- */
+      .hero { padding: 56px 0 8px; text-align: center; }
+      .hero .dots-motif { display: flex; justify-content: center; gap: 7px; margin-bottom: 26px; }
+      .hero .dots-motif span { width: 9px; height: 9px; border-radius: 50%; background: var(--gold-dot); }
+      .hero .dots-motif span.dim { background: var(--dot-empty); }
+      h1 {
+        font-family: "Marcellus", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(2.4rem, 7vw, 4.2rem);
+        line-height: 1.08;
+        margin: 0 0 14px;
+        letter-spacing: 0.01em;
+      }
+      h1 em { font-style: normal; color: var(--gold); }
+      .lede { font-size: clamp(1.05rem, 2.6vw, 1.3rem); color: var(--ink-soft); max-width: 560px; margin: 0 auto; }
+      .lede strong { font-weight: 600; color: var(--ink); }
+
+      .entry {
+        margin: 38px auto 0;
+        max-width: 640px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 26px 24px 22px;
+        text-align: left;
+      }
+      .entry label { display: block; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 7px; }
+      .entry .row { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      @media (min-width: 620px) { .entry .row { grid-template-columns: 1.2fr 1fr 0.9fr; } }
+      .entry input, .entry select {
+        width: 100%;
+        font: inherit;
+        font-weight: 400;
+        color: var(--ink);
+        background: var(--field);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        min-height: 48px;
+      }
+      .entry input:focus, .entry select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+      .reveal-btn {
+        margin-top: 20px;
+        width: 100%;
+        min-height: 54px;
+        border: none;
+        border-radius: 12px;
+        background: var(--ink);
+        color: var(--bg);
+        font: inherit;
+        font-weight: 600;
+        font-size: 1.05rem;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+      }
+      @media (prefers-color-scheme: dark) { .reveal-btn { background: var(--gold); color: #171307; } }
+      .reveal-btn:hover { opacity: 0.88; }
+      .privacy-note { margin: 14px 0 0; font-size: 0.85rem; color: var(--ink-soft); text-align: center; }
+      .form-error { display: none; margin: 14px 0 0; color: var(--error); font-weight: 500; font-size: 0.95rem; text-align: center; }
+      .form-error.show { display: block; }
+      .example-link {
+        display: block; margin: 10px auto 0; background: none; border: none; cursor: pointer;
+        font: inherit; font-size: 0.9rem; color: var(--gold); text-decoration: underline; text-underline-offset: 3px;
+        min-height: 36px; padding: 6px 10px;
+      }
+
+      /* ---------- Results ---------- */
+      #results { display: none; }
+      #results.show { display: block; }
+      section.block { margin-top: 64px; }
+      .block-head { text-align: center; margin-bottom: 26px; }
+      .block-head h2 {
+        font-family: "Marcellus", Georgia, serif; font-weight: 400;
+        font-size: clamp(1.7rem, 4.5vw, 2.4rem); margin: 0 0 8px;
+      }
+      .block-head p { color: var(--ink-soft); margin: 0 auto; max-width: 620px; }
+      .block-head p strong { color: var(--ink); font-weight: 600; }
+
+      .summary-line {
+        text-align: center;
+        font-family: "Marcellus", Georgia, serif;
+        font-size: clamp(1.35rem, 4vw, 2rem);
+        line-height: 1.35;
+        max-width: 720px; margin: 54px auto 0;
+      }
+      .summary-line .gold { color: var(--gold); }
+      .pct-track { max-width: 720px; margin: 22px auto 0; height: 8px; border-radius: 99px; background: var(--dot-empty); overflow: hidden; }
+      .pct-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); border-radius: 99px; width: 0; transition: width 1.1s cubic-bezier(.22,.8,.3,1); }
+      .pct-label { text-align: center; color: var(--ink-soft); font-size: 0.92rem; margin-top: 10px; }
+
+      .calendar-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: var(--shadow); padding: 22px 18px 16px;
+      }
+      #lifeCanvas { display: block; width: 100%; height: auto; }
+      .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; margin-top: 14px; font-size: 0.88rem; color: var(--ink-soft); }
+      .legend .item { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; }
+      .legend .swatch { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+      .swatch.lived { background: var(--gold-dot); }
+      .swatch.now { background: transparent; border: 2px solid var(--gold); }
+      .swatch.ahead { background: var(--dot-empty); }
+      .axis-note { text-align: center; font-size: 0.82rem; color: var(--ink-soft); margin-top: 6px; }
+
+      .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (min-width: 720px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 22px 18px 18px; box-shadow: var(--shadow);
+      }
+      .stat .num { font-family: "Marcellus", Georgia, serif; font-size: clamp(1.05rem, 4.8vw, 2rem); line-height: 1.12; color: var(--gold); white-space: nowrap; overflow: hidden; word-break: normal; overflow-wrap: normal; letter-spacing: -0.01em; }
+      .stat .what { font-weight: 600; margin-top: 6px; font-size: 0.98rem; }
+      .stat .how { color: var(--ink-soft); font-size: 0.85rem; margin-top: 3px; }
+
+      .miles { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 720px) { .miles { grid-template-columns: 1fr 1fr; } }
+      .mile {
+        display: flex; gap: 16px; align-items: flex-start;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 20px; box-shadow: var(--shadow);
+      }
+      .mile .dotmark { flex: none; width: 14px; height: 14px; border-radius: 50%; margin-top: 6px; background: var(--gold-dot); }
+      .mile .dotmark.open { background: transparent; border: 2px solid var(--gold); }
+      .mile h3 { margin: 0 0 2px; font-size: 1.08rem; font-weight: 600; }
+      .mile .date { font-family: "Marcellus", Georgia, serif; font-size: 1.25rem; color: var(--gold); }
+      .mile .rel { color: var(--ink-soft); font-size: 0.9rem; }
+
+      .poster-block { text-align: center; }
+      .poster-frame {
+        margin: 0 auto; max-width: 380px; border-radius: 14px; overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.35); border: 1px solid rgba(217,171,60,0.35);
+      }
+      #posterCanvas { display: block; width: 100%; height: auto; }
+      .download-btn {
+        margin-top: 22px; min-height: 52px; padding: 12px 30px;
+        border: none; border-radius: 12px; cursor: pointer;
+        background: var(--gold); color: #171307;
+        font: inherit; font-weight: 700; font-size: 1rem;
+      }
+      .download-btn:hover { background: var(--gold-bright); }
+      .again-btn {
+        display: block; margin: 18px auto 0; background: none; border: none; cursor: pointer;
+        font: inherit; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; min-height: 40px; padding: 8px 12px;
+      }
+
+      /* ---------- Ad slots (placeholders until a publisher ID is issued) ---------- */
+      .ad-slot { max-width: 728px; margin: 34px auto 0; text-align: center; }
+      .ad-slot .ad-label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+      .ad-slot .ad-box {
+        min-height: 90px; border: 1px dashed var(--line); border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--ink-soft); font-size: 0.85rem; padding: 12px;
+      }
+
+      /* ---------- Editorial content (About / How / FAQ / policies) ---------- */
+      .prose { max-width: 720px; margin: 0 auto; }
+      .prose p { margin: 0 0 14px; color: var(--ink-soft); }
+      .prose p strong { color: var(--ink); font-weight: 600; }
+      .prose h3 { font-size: 1.05rem; font-weight: 600; margin: 26px 0 6px; }
+      .prose ul { margin: 0 0 14px; padding-left: 20px; color: var(--ink-soft); }
+      .prose li { margin-bottom: 6px; }
+      .prose a { color: var(--gold); }
+      .steps { display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 860px; margin: 0 auto; }
+      @media (min-width: 720px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+      .step {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 20px; box-shadow: var(--shadow);
+      }
+      .step .n { font-family: "Marcellus", Georgia, serif; font-size: 1.5rem; color: var(--gold); }
+      .step h3 { margin: 6px 0 4px; font-size: 1.02rem; font-weight: 600; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+
+      .faq { max-width: 720px; margin: 0 auto; }
+      .faq details {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 6px 20px; margin-bottom: 12px; box-shadow: var(--shadow);
+      }
+      .faq summary { cursor: pointer; font-weight: 600; font-size: 1rem; padding: 10px 0; }
+      .faq details p { margin: 0 0 14px; color: var(--ink-soft); }
+
+      .policy { max-width: 720px; margin: 0 auto; text-align: left; }
+      .policy h3 { font-size: 1.02rem; font-weight: 600; margin: 22px 0 4px; }
+      .policy p, .policy li { color: var(--ink-soft); }
+      .policy p { margin: 0 0 12px; }
+      .policy ul { margin: 0 0 12px; padding-left: 20px; }
+      .policy li { margin-bottom: 5px; }
+      .policy a { color: var(--gold); }
+      .policy .updated { font-size: 0.85rem; }
+
+      footer nav { display: flex; flex-wrap: wrap; gap: 6px 26px; justify-content: center; margin-bottom: 20px; }
+      footer nav a { color: var(--ink-soft); text-decoration: none; font-weight: 500; padding: 8px 4px; min-height: 40px; display: inline-flex; align-items: center; }
+      footer nav a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
+      /* ---------- Home: limited info + explore strip ---------- */
+      .home-more { margin-top: 48px; text-align: center; }
+      .home-more p { color: var(--ink-soft); max-width: 560px; margin: 0 auto 18px; }
+      .home-more p strong { color: var(--ink); font-weight: 600; }
+      .explore-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+      .explore-links a {
+        display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px;
+        border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+        color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; box-shadow: var(--shadow);
+      }
+      .explore-links a:hover { border-color: var(--gold); color: var(--gold); }
+
+      /* ---------- Separate pages (footer links) ---------- */
+      #view-home[hidden], #view-pages[hidden] { display: none; }
+      .subpage[hidden] { display: none; }
+      .subpage { padding-top: 36px; }
+      .back-link {
+        display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 6px;
+        color: var(--gold); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      }
+      .back-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .page-head { text-align: center; margin: 10px 0 28px; }
+      .page-head h2 {
+        font-family: "Marcellus", Georgia, serif; font-weight: 400;
+        font-size: clamp(1.9rem, 5vw, 2.7rem); margin: 0 0 8px;
+      }
+      .page-head p { color: var(--ink-soft); margin: 0 auto; max-width: 620px; }
+      .page-foot-nav { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); text-align: center; }
+      .page-foot-nav p { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 12px; }
+
+      /* ---------- Cookie consent ---------- */
+      .cookie-banner {
+        position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50;
+        max-width: 720px; margin: 0 auto;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+        padding: 18px 20px; display: none;
+      }
+      .cookie-banner.show { display: block; }
+      .cookie-banner p { margin: 0 0 12px; font-size: 0.92rem; color: var(--ink-soft); }
+      .cookie-banner p strong { color: var(--ink); font-weight: 600; }
+      .cookie-banner a { color: var(--gold); }
+      .cookie-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .cookie-actions button {
+        min-height: 44px; padding: 10px 22px; border-radius: 10px; cursor: pointer;
+        font: inherit; font-weight: 600; font-size: 0.95rem;
+      }
+      .cookie-accept { background: var(--gold); color: #171307; border: none; }
+      .cookie-accept:hover { background: var(--gold-bright); }
+      .cookie-decline { background: transparent; color: var(--ink-soft); border: 1px solid var(--line); }
+
+      footer { margin-top: 76px; text-align: center; color: var(--ink-soft); font-size: 0.9rem; }
+      footer .motto { font-family: "Marcellus", Georgia, serif; font-size: 1.15rem; color: var(--ink); margin-bottom: 6px; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .pct-fill { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+    <main>
+
+      <div id="view-home">
+      <header class="hero">
+        <div class="dots-motif" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span>
+        </div>
+        <h1>Your life, <em>in dots.</em></h1>
+        <p class="lede">A lifetime is about <strong>4,000 weeks</strong>. Enter your date of birth and see yours — the weeks behind you in gold, and every week still waiting.</p>
+
+        <form class="entry" id="entryForm" novalidate>
+          <div class="row">
+            <div>
+              <label for="dob">Date of birth</label>
+              <input type="date" id="dob" name="dob" required />
+            </div>
+            <div>
+              <label for="pname">Name (optional)</label>
+              <input type="text" id="pname" name="pname" placeholder="For your poster" maxlength="30" autocomplete="off" />
+            </div>
+            <div>
+              <label for="lifespan">Lifespan to show</label>
+              <select id="lifespan" name="lifespan">
+                <option value="70">70 years</option>
+                <option value="80" selected>80 years</option>
+                <option value="90">90 years</option>
+                <option value="100">100 years</option>
+              </select>
+            </div>
+          </div>
+          <button class="reveal-btn" type="submit">Reveal my life in dots</button>
+          <p class="form-error" id="formError" role="alert"></p>
+          <p class="privacy-note">Your birth date never leaves this device — everything is calculated right here in your browser.</p>
+          <button class="example-link" type="button" id="exampleBtn">Just curious? See an example first</button>
+        </form>
+      </header>
+
+      <!-- Ad slot: leaderboard — replace this placeholder with a real ad unit after AdSense approval -->
+      <div class="ad-slot" aria-hidden="true">
+        <div class="ad-label">Advertisement</div>
+        <div class="ad-box">Ad space — ready for Google AdSense</div>
+      </div>
+
+      <div id="results" aria-live="polite">
+
+        <p class="summary-line" id="summaryLine"></p>
+        <div class="pct-track"><div class="pct-fill" id="pctFill"></div></div>
+        <p class="pct-label" id="pctLabel"></p>
+
+        <section class="block">
+          <div class="block-head">
+            <h2>The Life Calendar</h2>
+            <p id="calendarSub"></p>
+          </div>
+          <div class="calendar-card">
+            <canvas id="lifeCanvas" role="img" aria-label="Grid of dots, one per week of life. Gold dots are weeks already lived; faint dots are weeks ahead."></canvas>
+            <div class="legend">
+              <span class="item"><span class="swatch lived"></span> Weeks lived</span>
+              <span class="item"><span class="swatch now"></span> This week — the one you're in</span>
+              <span class="item"><span class="swatch ahead"></span> Weeks ahead</span>
+            </div>
+            <p class="axis-note">Each row is one year of your life — 52 weeks across, one row per birthday.</p>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
+            <h2>Your life in numbers</h2>
+            <p>Counted from the day you were born to today.</p>
+          </div>
+          <div class="stats-grid" id="statsGrid"></div>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
+            <h2>Days worth circling</h2>
+            <p>Milestones most people never know they have.</p>
+          </div>
+          <div class="miles" id="milesList"></div>
+        </section>
+
+        <section class="block poster-block">
+          <div class="block-head">
+            <h2>Your poster</h2>
+            <p>Your life calendar as a gold-on-black poster — save it, set it as your status, or send it to someone whose birthday is coming.</p>
+          </div>
+          <div class="poster-frame">
+            <canvas id="posterCanvas" width="1080" height="1350" role="img" aria-label="Poster preview of your life calendar"></canvas>
+          </div>
+          <button class="download-btn" id="downloadBtn" type="button">Download poster (PNG)</button>
+          <button class="again-btn" id="againBtn" type="button">Check another birthday</button>
+        </section>
+
+      </div>
+
+      <section class="home-more" aria-label="More about LifeDots">
+        <p><strong>One dot is one week.</strong> Gold is behind you, empty is still to come.</p>
+        <div class="explore-links">
+          <a href="#/about" data-page-link="about">About LifeDots</a>
+          <a href="#/how" data-page-link="how">How it works</a>
+          <a href="#/faq" data-page-link="faq">FAQ</a>
+        </div>
+      </section>
+
+      </div><!-- /view-home -->
+
+      <div id="view-pages" hidden>
+
+      <article class="subpage" id="page-about" data-page="about" hidden>
+        <a class="back-link" href="#/" data-home-link>← Back to your Life Calendar</a>
+        <div class="page-head">
+          <h2>About LifeDots</h2>
+          <p>What this site is, and why a life looks different when you can see all of it at once.</p>
+        </div>
+        <div class="prose">
+          <p>A human life, even a long one, holds a surprisingly countable number of weeks. Live to 80 and you will have had about <strong>4,160 weeks</strong> — the idea behind the widely quoted figure of roughly 4,000 weeks, popularised by Oliver Burkeman's book <em>Four Thousand Weeks</em>. LifeDots draws those weeks as dots: one dot per week, one row per year, your whole life on a single screen.</p>
+          <p>The weeks behind you are filled in gold. The weeks ahead are empty — not as a warning, but as an inventory. Most people who see their calendar for the first time say the same thing: the gold part is bigger than they expected, and the empty part is smaller. Both halves tend to change how the next week gets spent.</p>
+          <p>Alongside the calendar, LifeDots counts your life in other units — days, weeks, months, hours, minutes and seconds, heartbeats, breaths, eye blinks, sunrises, full moons, seasons, meals, steps, dreams and kilometres travelled around the Sun and through the Milky Way — and works out the milestone dates most people never hear about, like your <strong>10,000th day</strong> and your <strong>1-billionth second</strong>. Everything is calculated in your browser from the date of birth you type in. Nothing is uploaded, stored or shared.</p>
+        </div>
+        <div class="page-foot-nav"><p>Continue exploring</p><div class="explore-links"><a href="#/how" data-page-link="how">How it works</a><a href="#/faq" data-page-link="faq">FAQ</a><a href="#/" data-home-link>Back to calculator</a></div></div>
+      </article>
+
+      <article class="subpage" id="page-how" data-page="how" hidden>
+        <a class="back-link" href="#/" data-home-link>← Back to your Life Calendar</a>
+        <div class="page-head">
+          <h2>How it works</h2>
+          <p>Three steps, no sign-up, nothing leaves your device.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="n">1</div>
+            <h3>Enter a date of birth</h3>
+            <p>Yours, your child's, a parent's — any date from 1900 onwards. Add a name if you want it on the poster.</p>
+          </div>
+          <div class="step">
+            <div class="n">2</div>
+            <h3>Read your picture</h3>
+            <p>Your life calendar, your percentage lived, your life in numbers, and the milestone dates worth circling.</p>
+          </div>
+          <div class="step">
+            <div class="n">3</div>
+            <h3>Keep the poster</h3>
+            <p>Download the gold-on-black poster as a PNG — for your phone wallpaper, a status, or a birthday card with a difference.</p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top: 30px;">
+          <h3>How the numbers are calculated</h3>
+          <p>Your calendar, day counts and milestone dates are <strong>exact</strong> — day-exact date arithmetic from the date of birth you enter to today — every distance below is built from your exact days lived (days × 86,400 = your seconds lived), never from a rounded age in years. Some numbers below are exact counts from that arithmetic. Others are honest estimates built from published averages, and they are labelled “Estimate” on every card where they appear. Your own numbers will differ a little — everyone's body and daily life are different.</p>
+          <h3>Exact counts</h3>
+          <ul>
+            <li><strong>Days old:</strong> the exact number of whole calendar days from the date of birth you entered to today — counted day by day, never rounded to whole years. Every time and distance figure below starts from this exact day count.</li>
+            <li><strong>Weeks lived:</strong> days lived ÷ 7, rounded down — one for each gold dot.</li>
+            <li><strong>Months lived:</strong> days lived ÷ 30.436875 (the average month length in a 365.25-day year).</li>
+            <li><strong>Hours lived:</strong> days lived × 24. <strong>Minutes lived:</strong> days lived × 1,440. <strong>Seconds lived:</strong> days lived × 86,400.</li>
+            <li><strong>Sunrises seen:</strong> one per day lived.</li>
+            <li><strong>Full moons seen:</strong> days lived ÷ 29.53 — the average time between full moons.</li>
+            <li><strong>Seasons passed:</strong> days lived ÷ 91.3125 (one quarter of a 365.25-day year).</li>
+            <li><strong>Travelled around the Sun:</strong> your exact seconds lived (days lived × 86,400, counted from your entered birth date) × 29.78 km — Earth's average orbital speed.</li>
+            <li><strong>Travelled through the Galaxy:</strong> your exact seconds lived (days lived × 86,400, counted from your entered birth date) × 220 km — the Sun's average speed as it orbits the centre of the Milky Way, carrying Earth and the whole solar system with it. That is about 19 million km every day. Worked example: a birth date of 15 December 1984 is exactly 15,326 days before 1 December 2026, which is 1,324,166,400 seconds — about 291.3 billion km through the Galaxy.</li>
+            <li><strong>Light from your first day:</strong> days lived ÷ 365.25 — your age in years. Light travels exactly one light-year in one year, so the light that left Earth on the day you were born has been travelling ever since and is now that many light-years away.</li>
+          </ul>
+          <h3>Estimates — the assumptions behind them</h3>
+          <ul>
+            <li><strong>Heartbeats:</strong> 72 beats a minute at rest × 1,440 minutes a day.</li>
+            <li><strong>Breaths taken:</strong> 12 breaths a minute, awake and asleep.</li>
+            <li><strong>Eye blinks:</strong> about 15 blinks a minute across 16 waking hours — roughly 14,400 a day.</li>
+            <li><strong>Meals eaten:</strong> 3 meals a day since birth.</li>
+            <li><strong>Steps walked:</strong> an average of 7,500 steps a day. This is the roughest estimate on the page — childhood, work, health and habits change it hugely, which is why the card says so.</li>
+            <li><strong>Dreams dreamed:</strong> about 5 dreams a night during REM sleep. <strong>Time spent dreaming:</strong> about 2 hours of dreaming a night.</li>
+            <li><strong>Years spent asleep:</strong> about a third of each day asleep — roughly 8 hours in every 24.</li>
+          </ul>
+          <p>None of these estimates is medical advice or a measurement of you personally. They exist to make the scale of a life easier to feel: even the rough numbers are close enough to show how much has already happened in the gold dots.</p>
+        </div>
+        <div class="page-foot-nav"><p>Continue exploring</p><div class="explore-links"><a href="#/faq" data-page-link="faq">FAQ</a><a href="#/privacy" data-page-link="privacy">Privacy Policy</a><a href="#/" data-home-link>Back to calculator</a></div></div>
+      </article>
+
+      <article class="subpage" id="page-faq" data-page="faq" hidden>
+        <a class="back-link" href="#/" data-home-link>← Back to your Life Calendar</a>
+        <div class="page-head">
+          <h2>Questions people ask</h2>
+          <p>Short answers about weeks, privacy, milestones and the estimates.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>How many weeks are in a lifetime?</summary>
+            <p>An 80-year life holds about 4,160 weeks — 52 weeks for each year. A 70-year life holds about 3,640, and a 100-year life about 5,200. LifeDots lets you draw the picture at 70, 80, 90 or 100 years.</p>
+          </details>
+          <details>
+            <summary>Is my date of birth stored or sent anywhere?</summary>
+            <p>No. Every calculation happens in your own browser, on your own device. Your date of birth is never sent to a server, saved in a database, or shared with anyone — closing the page erases it completely.</p>
+          </details>
+          <details>
+            <summary>What is my 10,000th day?</summary>
+            <p>It is the day you turn 10,000 days old, and it falls shortly after your 27th birthday. Most people have never heard of it, which makes it a genuinely surprising date to celebrate. LifeDots works out the exact date and counts down to it.</p>
+          </details>
+          <details>
+            <summary>When is my 1-billionth second?</summary>
+            <p>One billion seconds after the moment you were born — roughly 31 years and 8 months later. LifeDots calculates the exact date from your date of birth.</p>
+          </details>
+          <details>
+            <summary>Are the heartbeats and breaths exact?</summary>
+            <p>No — they are estimates built from standard averages (72 heartbeats and 12 breaths per minute), and the page says so wherever they appear. Your calendar, your day counts and your milestone dates are exact.</p>
+          </details>
+          <details>
+            <summary>Is LifeDots free?</summary>
+            <p>Yes. The calendar, the statistics, the milestones and the downloadable poster are all free, with no account and no sign-up. The site is supported by advertising, which is described in the <a href="#/privacy" data-page-link="privacy">Privacy Policy</a>.</p>
+          </details>
+        </div>
+        <div class="page-foot-nav"><p>Continue exploring</p><div class="explore-links"><a href="#/privacy" data-page-link="privacy">Privacy Policy</a><a href="#/terms" data-page-link="terms">Terms of Use</a><a href="#/" data-home-link>Back to calculator</a></div></div>
+      </article>
+
+      <article class="subpage" id="page-privacy" data-page="privacy" hidden>
+        <a class="back-link" href="#/" data-home-link>← Back to your Life Calendar</a>
+        <div class="page-head">
+          <h2>Privacy Policy</h2>
+          <p class="updated">Last updated: 22 November 2026</p>
+        </div>
+        <div class="policy">
+          <p>This policy explains what information LifeDots handles when you use this page, and the choices you have. The short version: <strong>the date of birth you enter never leaves your device</strong>, and LifeDots keeps no database of visitors.</p>
+          <h3>Information you enter</h3>
+          <p>The date of birth, optional name and lifespan choice you type into the form are processed entirely in your browser to draw your calendar, statistics, milestones and poster. They are not transmitted to us, not stored on any server, and not shared with any third party. When you close or refresh the page, they are gone.</p>
+          <h3>Cookies and advertising</h3>
+          <p>LifeDots is supported by advertising served through Google AdSense. When ads are active on this site:</p>
+          <ul>
+            <li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website and other websites.</li>
+            <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and other sites on the Internet.</li>
+            <li>You may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener" target="_blank">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="noopener" target="_blank">aboutads.info/choices</a>.</li>
+            <li>Google's advertising practices are described in <a href="https://policies.google.com/technologies/ads" rel="noopener" target="_blank">Google's advertising policy</a> and <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Privacy Policy</a>.</li>
+          </ul>
+          <p>Your cookie choice on this page is kept only for the current visit. If you decline, the consent banner simply closes for this session; advertising cookies, where used, can also be blocked or deleted at any time through your browser settings.</p>
+          <h3>Analytics</h3>
+          <p>If anonymous analytics are used, they report only aggregate information such as pages viewed and device type. They are never combined with your date of birth, which — as explained above — never reaches any server in the first place.</p>
+          <h3>Children's privacy</h3>
+          <p>LifeDots is a general-audience page and does not knowingly collect information from children. Because all calculations happen locally and nothing is submitted, entering a child's date of birth to view their calendar sends us nothing.</p>
+          <h3>Changes to this policy</h3>
+          <p>If this policy changes, the updated version will be published on this page with a new "last updated" date.</p>
+          <h3>Contact about privacy</h3>
+          <p>Questions about this policy can be sent via the <a href="#/contact" data-page-link="contact">Contact page</a>.</p>
+        </div>
+        <div class="page-foot-nav"><p>Continue exploring</p><div class="explore-links"><a href="#/terms" data-page-link="terms">Terms of Use</a><a href="#/contact" data-page-link="contact">Contact</a><a href="#/" data-home-link>Back to calculator</a></div></div>
+      </article>
+
+      <article class="subpage" id="page-terms" data-page="terms" hidden>
+        <a class="back-link" href="#/" data-home-link>← Back to your Life Calendar</a>
+        <div class="page-head">
+          <h2>Terms of Use</h2>
+          <p>The simple terms for using LifeDots, free for personal use.</p>
+        </div>
+        <div class="policy">
+          <p>By using LifeDots you agree to these simple terms. LifeDots is provided free of charge, for personal, non-commercial enjoyment — you are welcome to share your poster and screenshots wherever you like.</p>
+          <p>The life calendar, day counts and milestone dates are calculated exactly from the date entered. Statistics such as heartbeats, breaths, time asleep and distance travelled are estimates based on published averages and are provided for reflection and entertainment; they are not medical, scientific or financial advice, and the lifespan shown is a drawing choice, not a prediction about any individual life.</p>
+          <p>The page is provided "as is", without warranties of any kind. We may update the page, its calculations or these terms at any time; continued use after a change means you accept the updated terms.</p>
+        </div>
+        <div class="page-foot-nav"><p>Continue exploring</p><div class="explore-links"><a href="#/privacy" data-page-link="privacy">Privacy Policy</a><a href="#/contact" data-page-link="contact">Contact</a><a href="#/" data-home-link>Back to calculator</a></div></div>
+      </article>
+
+      <article class="subpage" id="page-contact" data-page="contact" hidden>
+        <a class="back-link" href="#/" data-home-link>← Back to your Life Calendar</a>
+        <div class="page-head">
+          <h2>Contact</h2>
+          <p>How to reach the LifeDots owner.</p>
+        </div>
+        <div class="policy">
+          <p>Questions about LifeDots, this Privacy Policy, or a poster you made can be sent to the site owner <strong>through the channel where this site was shared with you</strong> — for example, the Facebook Page, TikTok or WhatsApp thread where you found the link.</p>
+          <p>A dedicated contact address will be published on this page when the site moves to its own domain. No address is listed here yet, so please do not trust a LifeDots contact email shared anywhere else.</p>
+          <h3>Before you write</h3>
+          <ul>
+            <li>For how the numbers are worked out, see <a href="#/how" data-page-link="how">How it works</a>.</li>
+            <li>For privacy and advertising cookies, see the <a href="#/privacy" data-page-link="privacy">Privacy Policy</a>.</li>
+            <li>For common questions, see the <a href="#/faq" data-page-link="faq">FAQ</a>.</li>
+          </ul>
+          <p>LifeDots never asks for your date of birth by message — it only ever needs to be typed into the calculator on this site, in your own browser.</p>
+        </div>
+        <div class="page-foot-nav"><p>Continue exploring</p><div class="explore-links"><a href="#/about" data-page-link="about">About</a><a href="#/faq" data-page-link="faq">FAQ</a><a href="#/" data-home-link>Back to calculator</a></div></div>
+      </article>
+
+      </div><!-- /view-pages -->
+
+    </main>
+
+      <footer>
+        <nav aria-label="Site">
+          <a href="#/about" data-page-link="about">About</a>
+          <a href="#/how" data-page-link="how">How it works</a>
+          <a href="#/faq" data-page-link="faq">FAQ</a>
+          <a href="#/privacy" data-page-link="privacy">Privacy Policy</a>
+          <a href="#/terms" data-page-link="terms">Terms of Use</a>
+          <a href="#/contact" data-page-link="contact">Contact</a>
+        </nav>
+        <p class="motto">Don't waste the empty dots.</p>
+        <p>LifeDots — your life, in one picture. Averages are used for heartbeats, breaths and sleep; your calendar and milestone dates are exact.</p>
+        <p>© 2026 LifeDots. All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+      <p><strong>A quick word on cookies.</strong> LifeDots itself stores nothing — your date of birth never leaves this device. If you accept, advertising partners such as Google may use cookies to personalise ads, as described in our <a href="#/privacy" data-page-link="privacy">Privacy Policy</a>. Your choice lasts for this visit only.</p>
+      <div class="cookie-actions">
+        <button class="cookie-accept" id="cookieAccept" type="button">Accept</button>
+        <button class="cookie-decline" id="cookieDecline" type="button">Decline</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var MS_DAY = 86400000;
+        var form = document.getElementById("entryForm");
+        var dobInput = document.getElementById("dob");
+        var nameInput = document.getElementById("pname");
+        var lifeInput = document.getElementById("lifespan");
+        var errorEl = document.getElementById("formError");
+        var results = document.getElementById("results");
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Keep the date picker sane: nothing after today, nothing before 1900.
+        var today = new Date();
+        function iso(d) {
+          var m = String(d.getMonth() + 1).padStart(2, "0");
+          var day = String(d.getDate()).padStart(2, "0");
+          return d.getFullYear() + "-" + m + "-" + day;
+        }
+        dobInput.max = iso(today);
+        dobInput.min = "1900-01-01";
+
+        function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+        function fmtDate(d) {
+          return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        }
+        function relDays(target, now) {
+          var diff = exactDaysBetween(now, target);
+          if (diff === 0) return "That's today.";
+          if (diff > 0) return "In " + fmt(diff) + (diff === 1 ? " day" : " days") + " — put it in the calendar.";
+          return fmt(-diff) + (diff === -1 ? " day" : " days") + " ago — hope you marked it.";
+        }
+        function startOfDay(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+        // Exact whole calendar days between two dates. Counted via UTC
+        // midnights so a daylight-saving change can never add or steal a
+        // day — the count is always the true number of days from the
+        // entered birth date to the other date.
+        function exactDaysBetween(from, to) {
+          var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+          var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+          return Math.round((b - a) / MS_DAY);
+        }
+        function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+        function addMonths(d, n) {
+          var x = new Date(d); var day = x.getDate();
+          x.setMonth(x.getMonth() + n);
+          if (x.getDate() < day) x.setDate(0);
+          return x;
+        }
+
+        var state = null;
+        var pulseRaf = null;
+
+        function compute(dob, lifespanYears) {
+          var now = new Date();
+          // Day-exact from the entered date of birth: exact calendar days
+          // lived, then seconds = days × 86,400. Both distance figures
+          // (around the Sun, through the Galaxy) are built from that exact
+          // second count — never from a rounded age in years.
+          var daysLived = exactDaysBetween(dob, now);
+          var weeksLived = Math.floor(daysLived / 7);
+          var totalWeeks = lifespanYears * 52;
+          var secondsLived = daysLived * 86400;
+          return {
+            dob: dob, now: now, lifespan: lifespanYears,
+            daysLived: daysLived,
+            weeksLived: weeksLived,
+            totalWeeks: totalWeeks,
+            weeksLeft: Math.max(0, totalWeeks - weeksLived),
+            pct: Math.min(100, (weeksLived / totalWeeks) * 100),
+            heartbeats: daysLived * 1440 * 72,
+            breaths: daysLived * 1440 * 12,
+            moons: daysLived / 29.53059,
+            sunKm: secondsLived * 29.78,
+            galaxyKm: secondsLived * 220,
+            lightYears: daysLived / 365.25,
+            sleepYears: (daysLived / 3) / 365.25,
+            sunrises: daysLived,
+            hoursLived: daysLived * 24,
+            minutesLived: daysLived * 1440,
+            secondsLived: secondsLived,
+            monthsLived: Math.floor(daysLived / 30.436875),
+            seasons: Math.floor(daysLived / 91.3125),
+            meals: daysLived * 3,
+            blinks: daysLived * 14400,
+            steps: daysLived * 7500,
+            dreams: daysLived * 5,
+            dreamYears: (daysLived * 2 / 24) / 365.25
+          };
+        }
+
+        /* ---------- Life calendar canvas ---------- */
+        function drawCalendar(pulse) {
+          if (!state) return;
+          var canvas = document.getElementById("lifeCanvas");
+          var wrap = canvas.parentElement;
+          var cssW = wrap.clientWidth - 36;
+          if (cssW < 200) cssW = 200;
+          var cols = 52, rows = state.lifespan;
+          var gap = Math.max(2, cssW * 0.004);
+          var cell = (cssW - gap * (cols - 1)) / cols;
+          var cssH = rows * cell + (rows - 1) * gap;
+          var dpr = window.devicePixelRatio || 1;
+          canvas.width = Math.round(cssW * dpr);
+          canvas.height = Math.round(cssH * dpr);
+          canvas.style.height = cssH + "px";
+          var ctx = canvas.getContext("2d");
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var gold = dark ? "#d9ab3c" : "#b8892a";
+          var empty = dark ? "rgba(242,236,223,0.13)" : "rgba(28,26,22,0.13)";
+          var total = state.totalWeeks;
+          var lived = Math.min(state.weeksLived, total);
+          for (var i = 0; i < total; i++) {
+            var r = Math.floor(i / cols), c = i % cols;
+            var x = c * (cell + gap) + cell / 2;
+            var y = r * (cell + gap) + cell / 2;
+            ctx.beginPath();
+            if (i < lived) {
+              ctx.arc(x, y, cell * 0.42, 0, Math.PI * 2);
+              ctx.fillStyle = gold; ctx.fill();
+            } else if (i === lived && state.weeksLived < total) {
+              var pr = cell * (0.55 + 0.22 * pulse);
+              ctx.arc(x, y, pr, 0, Math.PI * 2);
+              ctx.strokeStyle = gold; ctx.lineWidth = Math.max(1.4, cell * 0.16); ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(x, y, cell * 0.2, 0, Math.PI * 2);
+              ctx.fillStyle = gold; ctx.fill();
+            } else {
+              ctx.arc(x, y, cell * 0.34, 0, Math.PI * 2);
+              ctx.fillStyle = empty; ctx.fill();
+            }
+          }
+          // Bonus weeks beyond the grid, noted in the caption instead of drawn.
+        }
+
+        function startPulse() {
+          if (reducedMotion) { drawCalendar(0.5); return; }
+          if (pulseRaf) cancelAnimationFrame(pulseRaf);
+          var t0 = null;
+          function frame(ts) {
+            if (!state) return;
+            if (t0 === null) t0 = ts;
+            var p = (Math.sin(((ts - t0) / 900) * Math.PI) + 1) / 2;
+            drawCalendar(p);
+            pulseRaf = requestAnimationFrame(frame);
+          }
+          pulseRaf = requestAnimationFrame(frame);
+        }
+
+        /* ---------- Stats ---------- */
+        function renderStats(s) {
+          var sunBillions = s.sunKm / 1e9;
+          var galaxyBillions = s.galaxyKm / 1e9;
+          var cards = [
+            { num: fmt(s.daysLived), what: "days old today", how: "Every one of them already counted in your calendar." },
+            { num: fmt(s.weeksLived), what: "weeks lived", how: "One gold dot for each week on your Life Calendar." },
+            { num: fmt(s.monthsLived), what: "months lived", how: "Counted from your birth date — about 30.44 days per month." },
+            { num: fmt(s.hoursLived), what: "hours lived", how: "24 hours for every day since you were born." },
+            { num: fmt(s.minutesLived), what: "minutes lived", how: "1,440 minutes in every one of your days." },
+            { num: fmt(s.secondsLived), what: "seconds lived", how: "86,400 seconds a day — your billionth is in the milestones below." },
+            { num: fmt(s.heartbeats), what: "heartbeats so far", how: "Estimate — at an average resting rate of 72 beats a minute." },
+            { num: fmt(s.breaths), what: "breaths taken", how: "Estimate — roughly 12 a minute, awake and asleep." },
+            { num: fmt(s.blinks), what: "eye blinks", how: "Estimate — about 14,400 a day, based on 15 blinks a minute while awake." },
+            { num: fmt(s.sunrises), what: "sunrises seen", how: "One for every morning since the day you arrived." },
+            { num: fmt(s.moons), what: "full moons seen", how: "One every 29.5 days since you arrived." },
+            { num: fmt(s.seasons), what: "seasons passed", how: "Four seasons a year — spring, summer, autumn and winter." },
+            { num: sunBillions.toFixed(1) + " billion km", what: "travelled around the Sun", how: "Riding Earth at 29.78 km every second." },
+            { num: galaxyBillions.toFixed(1) + " billion km", what: "travelled through the Galaxy", how: "The Sun carries us around the Milky Way at about 220 km a second." },
+            { num: s.lightYears.toFixed(1), what: "light-years away — the light of your first day", how: "Light from the day you were born has been travelling ever since — it is now this far from Earth." },
+            { num: fmt(s.meals), what: "meals eaten", how: "Estimate — at 3 meals a day since birth." },
+            { num: fmt(s.steps), what: "steps walked", how: "Estimate — at an average of 7,500 steps a day. Your real total will vary a lot." },
+            { num: fmt(s.dreams), what: "dreams dreamed", how: "Estimate — about 5 dreams a night during REM sleep." },
+            { num: s.dreamYears.toFixed(1) + " years", what: "spent dreaming", how: "Estimate — about 2 hours of dreaming each night." },
+            { num: s.sleepYears.toFixed(1) + " years", what: "spent asleep", how: "About a third of every life — make the waking dots count." }
+          ];
+          var grid = document.getElementById("statsGrid");
+          grid.innerHTML = cards.map(function (c) {
+            return '<div class="stat"><div class="num">' + c.num + '</div><div class="what">' + c.what + '</div><div class="how">' + c.how + "</div></div>";
+          }).join("");
+          // Fit each big number on one line: shrink only the numbers that
+          // would overflow their card, so nothing wraps mid-number.
+          // Deferred to the next frame because the results section is
+          // still hidden when the cards are first rendered.
+          requestAnimationFrame(function () {
+            var nums = grid.querySelectorAll(".num");
+            for (var i = 0; i < nums.length; i++) {
+              (function (el) {
+                el.style.fontSize = "";
+                var size = parseFloat(window.getComputedStyle(el).fontSize);
+                var min = 11;
+                var guard = 0;
+                while (el.scrollWidth > el.clientWidth + 1 && size > min && guard < 24) {
+                  size -= 1;
+                  el.style.fontSize = size + "px";
+                  guard++;
+                }
+              })(nums[i]);
+            }
+          });
+        }
+
+        /* ---------- Milestones ---------- */
+        function renderMilestones(s) {
+          var miles = [];
+          var dayMarks = [10000, 15000, 20000, 25000, 30000, 35000, 40000];
+          var nextDay = null, lastDay = null;
+          for (var i = 0; i < dayMarks.length; i++) {
+            if (dayMarks[i] > s.daysLived) { nextDay = dayMarks[i]; break; }
+            lastDay = dayMarks[i];
+          }
+          if (nextDay) {
+            var dNext = addDays(s.dob, nextDay);
+            miles.push({ open: true, title: "Your " + fmt(nextDay) + "th day", date: fmtDate(dNext), rel: relDays(dNext, s.now) });
+          }
+          if (lastDay) {
+            var dLast = addDays(s.dob, lastDay);
+            miles.push({ open: false, title: "Your " + fmt(lastDay) + "th day", date: fmtDate(dLast), rel: relDays(dLast, s.now) });
+          }
+          var billionSec = new Date(s.dob.getTime() + 1000000000 * 1000);
+          miles.push({
+            open: billionSec > s.now,
+            title: "Your 1-billionth second",
+            date: fmtDate(billionSec),
+            rel: relDays(billionSec, s.now)
+          });
+          var months500 = addMonths(s.dob, 500);
+          miles.push({
+            open: months500 > s.now,
+            title: "500 months old",
+            date: fmtDate(months500),
+            rel: relDays(months500, s.now)
+          });
+          var nextBday = new Date(s.now.getFullYear(), s.dob.getMonth(), s.dob.getDate());
+          if (startOfDay(nextBday) < startOfDay(s.now)) nextBday.setFullYear(nextBday.getFullYear() + 1);
+          var turning = nextBday.getFullYear() - s.dob.getFullYear();
+          miles.push({
+            open: true,
+            title: "Next birthday — you turn " + turning,
+            date: fmtDate(nextBday),
+            rel: relDays(nextBday, s.now)
+          });
+          document.getElementById("milesList").innerHTML = miles.map(function (m) {
+            return '<div class="mile"><span class="dotmark' + (m.open ? " open" : "") + '"></span><div><h3>' +
+              m.title + '</h3><div class="date">' + m.date + '</div><div class="rel">' + m.rel + "</div></div></div>";
+          }).join("");
+        }
+
+        /* ---------- Poster ---------- */
+        function drawPoster(s, name) {
+          var cv = document.getElementById("posterCanvas");
+          var ctx = cv.getContext("2d");
+          var W = 1080, H = 1350;
+          ctx.fillStyle = "#0c0b09"; ctx.fillRect(0, 0, W, H);
+          var gold = "#d9ab3c", pale = "#f2ecdf", dim = "rgba(242,236,223,0.16)", soft = "#b3ab99";
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = gold;
+          ctx.font = "44px Marcellus, Georgia, serif";
+          var heading = name ? name.toUpperCase() + "'S LIFE IN DOTS" : "MY LIFE IN DOTS";
+          if (ctx.measureText(heading).width > W - 120) ctx.font = "34px Marcellus, Georgia, serif";
+          ctx.fillText(heading, W / 2, 118);
+          ctx.fillStyle = soft;
+          ctx.font = "300 27px Outfit, sans-serif";
+          ctx.fillText("Born " + fmtDate(s.dob), W / 2, 162);
+
+          // Dot grid — cell size fits both the width and the space left
+          // above the stats block, so any lifespan stays inside the poster.
+          var cols = 52, rows = s.lifespan;
+          var top = 200;
+          var bottomReserve = 360;
+          var cell = Math.min((W - 150) / cols, (H - top - bottomReserve) / rows);
+          var gap = cell * 0.34;
+          var dotR = (cell - gap) / 2;
+          var gridW = cell * cols;
+          var gridH = cell * rows;
+          var x0 = (W - gridW) / 2;
+          var lived = Math.min(s.weeksLived, s.totalWeeks);
+          for (var i = 0; i < s.totalWeeks; i++) {
+            var r = Math.floor(i / cols), c = i % cols;
+            var x = x0 + c * cell + cell / 2;
+            var y = top + r * cell + cell / 2;
+            ctx.beginPath();
+            if (i < lived) { ctx.arc(x, y, dotR, 0, Math.PI * 2); ctx.fillStyle = gold; ctx.fill(); }
+            else if (i === lived && s.weeksLived < s.totalWeeks) {
+              ctx.arc(x, y, dotR + 2.5, 0, Math.PI * 2); ctx.strokeStyle = gold; ctx.lineWidth = 2.4; ctx.stroke();
+            } else { ctx.arc(x, y, dotR * 0.8, 0, Math.PI * 2); ctx.fillStyle = dim; ctx.fill(); }
+          }
+
+          var y = top + gridH + 70;
+          ctx.fillStyle = pale;
+          ctx.font = "52px Marcellus, Georgia, serif";
+          ctx.fillText(fmt(s.daysLived) + " days lived  ·  " + s.pct.toFixed(1) + "% of the picture", W / 2, y);
+          y += 52;
+          ctx.fillStyle = soft;
+          ctx.font = "300 28px Outfit, sans-serif";
+          ctx.fillText(fmt(s.weeksLived) + " weeks in gold — " + fmt(s.weeksLeft) + " still unwritten", W / 2, y);
+          y += 46;
+          ctx.fillText(fmt(s.heartbeats) + " heartbeats  ·  " + fmt(s.moons) + " full moons", W / 2, y);
+
+          ctx.fillStyle = gold;
+          ctx.font = "36px Marcellus, Georgia, serif";
+          ctx.fillText("Don't waste the empty dots.", W / 2, H - 102);
+          ctx.fillStyle = soft;
+          ctx.font = "300 24px Outfit, sans-serif";
+          ctx.fillText("LifeDots — your life, in one picture", W / 2, H - 50);
+        }
+
+        /* ---------- Reveal ---------- */
+        function reveal(dob, lifespanYears, name) {
+          state = compute(dob, lifespanYears);
+          var s = state;
+
+          var summary = document.getElementById("summaryLine");
+          if (s.weeksLived >= s.totalWeeks) {
+            summary.innerHTML = "You have filled the whole " + s.lifespan + "-year picture — <span class='gold'>" +
+              fmt(s.daysLived) + " days</span> lived. Every dot from here is a bonus.";
+          } else {
+            summary.innerHTML = "You are <span class='gold'>" + fmt(s.daysLived) + " days</span> old. " +
+              "<span class='gold'>" + fmt(s.weeksLived) + " weeks</span> are behind you — and " +
+              "<span class='gold'>" + fmt(s.weeksLeft) + " weeks</span> are still unwritten.";
+          }
+          document.getElementById("pctLabel").textContent =
+            s.pct.toFixed(1) + "% of an " + s.lifespan + "-year life lived · " + fmt(s.totalWeeks) + " dots in total";
+          document.getElementById("calendarSub").innerHTML =
+            "<strong>" + fmt(Math.min(s.weeksLived, s.totalWeeks)) + "</strong> gold dots behind you, " +
+            "<strong>" + fmt(s.weeksLeft) + "</strong> still to fill. The ringed dot is this week — the only one you can actually spend.";
+
+          renderStats(s);
+          renderMilestones(s);
+          drawPoster(s, name);
+
+          results.classList.add("show");
+          requestAnimationFrame(function () {
+            document.getElementById("pctFill").style.width = s.pct + "%";
+            startPulse();
+            results.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+          });
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          errorEl.classList.remove("show");
+          if (!dobInput.value) {
+            errorEl.textContent = "Pick your date of birth first — the dots need a starting point.";
+            errorEl.classList.add("show");
+            return;
+          }
+          var parts = dobInput.value.split("-");
+          var dob = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+          if (isNaN(dob.getTime()) || startOfDay(dob) > startOfDay(new Date())) {
+            errorEl.textContent = "That date is in the future — pick the day it all began.";
+            errorEl.classList.add("show");
+            return;
+          }
+          if (dob.getFullYear() < 1900) {
+            errorEl.textContent = "Dates before 1900 are a little beyond the dots.";
+            errorEl.classList.add("show");
+            return;
+          }
+          reveal(dob, parseInt(lifeInput.value, 10), nameInput.value.trim());
+        });
+
+        document.getElementById("exampleBtn").addEventListener("click", function () {
+          var ex = new Date(1992, 5, 14);
+          dobInput.value = iso(ex);
+          nameInput.value = "";
+          errorEl.classList.remove("show");
+          reveal(ex, parseInt(lifeInput.value, 10), "");
+        });
+
+        document.getElementById("againBtn").addEventListener("click", function () {
+          if (pulseRaf) cancelAnimationFrame(pulseRaf);
+          state = null;
+          results.classList.remove("show");
+          document.getElementById("pctFill").style.width = "0";
+          window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+          dobInput.focus();
+        });
+
+        document.getElementById("downloadBtn").addEventListener("click", function () {
+          var cv = document.getElementById("posterCanvas");
+          if (cv.toBlob) {
+            cv.toBlob(function (blob) {
+              if (!blob) return;
+              var a = document.createElement("a");
+              a.href = URL.createObjectURL(blob);
+              a.download = "lifedots-poster.png";
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            }, "image/png");
+          }
+        });
+
+        var resizeTimer = null;
+        window.addEventListener("resize", function () {
+          if (!state) return;
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () { drawCalendar(0.5); }, 180);
+        });
+      })();
+    </script>
+    <script>
+      // Separate-page navigation: footer links open dedicated page views.
+      // Navigation is STATE-DRIVEN: a tap on a link switches the visible
+      // page immediately via the click handler below. It must not depend
+      // on the address fragment alone — the embedded viewer this page is
+      // often opened in does not reliably react to hash changes, which
+      // left footer taps doing nothing. The hash is still updated (and
+      // read on load / hashchange) so each page stays linkable and
+      // bookmarkable when the site runs in a full browser.
+      (function () {
+        "use strict";
+        var TITLES = {
+          about: "About — LifeDots",
+          how: "How it works — LifeDots",
+          faq: "FAQ — LifeDots",
+          privacy: "Privacy Policy — LifeDots",
+          terms: "Terms of Use — LifeDots",
+          contact: "Contact — LifeDots"
+        };
+        var HOME_TITLE = "LifeDots — Your Life, In One Picture";
+        var homeView = document.getElementById("view-home");
+        var pagesView = document.getElementById("view-pages");
+        if (!homeView || !pagesView) return;
+        var pages = pagesView.querySelectorAll("[data-page]");
+
+        function routeFromHash() {
+          var h = window.location.hash || "";
+          if (h.indexOf("#/") !== 0) return "";
+          return h.slice(2).split(/[?#]/)[0];
+        }
+
+        function show(route) {
+          var found = false;
+          for (var i = 0; i < pages.length; i++) {
+            if (pages[i].getAttribute("data-page") === route) { found = true; break; }
+          }
+          if (found) {
+            homeView.hidden = true;
+            pagesView.hidden = false;
+            for (var j = 0; j < pages.length; j++) {
+              pages[j].hidden = pages[j].getAttribute("data-page") !== route;
+            }
+            document.title = TITLES[route] || HOME_TITLE;
+          } else {
+            homeView.hidden = false;
+            pagesView.hidden = true;
+            for (var k = 0; k < pages.length; k++) pages[k].hidden = true;
+            document.title = HOME_TITLE;
+            // Redraw the life calendar if results were already shown.
+            window.dispatchEvent(new Event("resize"));
+          }
+          window.scrollTo(0, 0);
+        }
+
+        function setHash(route) {
+          var target = route ? "#/" + route : "#/";
+          try {
+            if (window.location.hash !== target) {
+              history.pushState(null, "", target);
+            }
+          } catch (err) {
+            // The viewer may refuse URL writes; the page has already
+            // switched, which is what the tap needed.
+          }
+        }
+
+        function navigate(route) {
+          show(route);
+          setHash(route);
+        }
+
+        // Every in-site link carries data-page-link (to a page) or
+        // data-home-link (back to the calculator). Intercept the tap and
+        // switch views directly instead of waiting on a hash change.
+        document.addEventListener("click", function (e) {
+          var t = e.target;
+          while (t && t !== document) {
+            if (t.tagName === "A") {
+              var page = t.getAttribute("data-page-link");
+              if (page !== null && page !== undefined) {
+                e.preventDefault();
+                navigate(page);
+                return;
+              }
+              if (t.hasAttribute("data-home-link")) {
+                e.preventDefault();
+                navigate("");
+                return;
+              }
+            }
+            t = t.parentNode;
+          }
+        });
+
+        window.addEventListener("hashchange", function () { show(routeFromHash()); });
+        show(routeFromHash());
+      })();
+    </script>
+    <script>
+      // Cookie consent: session-only choice, nothing is stored on the device.
+      (function () {
+        "use strict";
+        var banner = document.getElementById("cookieBanner");
+        if (!banner) return;
+        var choiceMade = false;
+        function hide() { banner.classList.remove("show"); }
+        document.getElementById("cookieAccept").addEventListener("click", function () { choiceMade = true; hide(); });
+        document.getElementById("cookieDecline").addEventListener("click", function () { choiceMade = true; hide(); });
+        setTimeout(function () { if (!choiceMade) banner.classList.add("show"); }, 1200);
+      })();
+    </script>
+  </body>
+</html>

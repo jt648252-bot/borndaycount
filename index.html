@@ -445,10 +445,10 @@
         <section class="block poster-block">
           <div class="block-head">
             <h2>Your poster</h2>
-            <p>Your life calendar as a gold-on-black poster — save it, set it as your status, or send it to someone whose birthday is coming.</p>
+            <p>Your life in numbers as a gold-on-black poster — save it, set it as your status, or send it to someone whose birthday is coming.</p>
           </div>
           <div class="poster-frame">
-            <canvas id="posterCanvas" width="1080" height="1350" role="img" aria-label="Poster preview of your life calendar"></canvas>
+            <canvas id="posterCanvas" width="1080" height="1350" role="img" aria-label="Poster preview of your life in numbers summary"></canvas>
           </div>
           <button class="download-btn" id="downloadBtn" type="button">Download poster (PNG)</button>
           <button class="again-btn" id="againBtn" type="button">Check another birthday</button>
@@ -914,57 +914,127 @@
           }).join("");
         }
 
-        /* ---------- Poster ---------- */
+        /* ---------- Poster — Life in Numbers summary (no dot grid) ---------- */
         function drawPoster(s, name) {
           var cv = document.getElementById("posterCanvas");
           var ctx = cv.getContext("2d");
           var W = 1080, H = 1350;
           ctx.fillStyle = "#0c0b09"; ctx.fillRect(0, 0, W, H);
-          var gold = "#d9ab3c", pale = "#f2ecdf", dim = "rgba(242,236,223,0.16)", soft = "#b3ab99";
+          var gold = "#d9ab3c", pale = "#f2ecdf", soft = "#b3ab99";
+          var cardFill = "rgba(242,236,223,0.045)";
+          var cardLine = "rgba(217,171,60,0.20)";
+
+          function fitFont(text, maxWidth, baseSize, family, weight) {
+            var size = baseSize;
+            ctx.font = (weight ? weight + " " : "") + size + "px " + family;
+            while (ctx.measureText(text).width > maxWidth && size > 16) {
+              size -= 2;
+              ctx.font = (weight ? weight + " " : "") + size + "px " + family;
+            }
+            return ctx.font;
+          }
+          function roundRectPath(x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.arcTo(x + w, y, x + w, y + r, r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+            ctx.lineTo(x + r, y + h);
+            ctx.arcTo(x, y + h, x, y + h - r, r);
+            ctx.lineTo(x, y + r);
+            ctx.arcTo(x, y, x + r, y, r);
+            ctx.closePath();
+          }
 
           ctx.textAlign = "center";
+          // Header — kept from the original poster.
           ctx.fillStyle = gold;
           ctx.font = "44px Marcellus, Georgia, serif";
           var heading = name ? name.toUpperCase() + "'S LIFE IN DOTS" : "MY LIFE IN DOTS";
           if (ctx.measureText(heading).width > W - 120) ctx.font = "34px Marcellus, Georgia, serif";
-          ctx.fillText(heading, W / 2, 118);
+          ctx.fillText(heading, W / 2, 108);
           ctx.fillStyle = soft;
           ctx.font = "300 27px Outfit, sans-serif";
-          ctx.fillText("Born " + fmtDate(s.dob), W / 2, 162);
+          ctx.fillText("Born " + fmtDate(s.dob), W / 2, 152);
 
-          // Dot grid — cell size fits both the width and the space left
-          // above the stats block, so any lifespan stays inside the poster.
-          var cols = 52, rows = s.lifespan;
-          var top = 200;
-          var bottomReserve = 360;
-          var cell = Math.min((W - 150) / cols, (H - top - bottomReserve) / rows);
-          var gap = cell * 0.34;
-          var dotR = (cell - gap) / 2;
-          var gridW = cell * cols;
-          var gridH = cell * rows;
-          var x0 = (W - gridW) / 2;
-          var lived = Math.min(s.weeksLived, s.totalWeeks);
-          for (var i = 0; i < s.totalWeeks; i++) {
-            var r = Math.floor(i / cols), c = i % cols;
-            var x = x0 + c * cell + cell / 2;
-            var y = top + r * cell + cell / 2;
-            ctx.beginPath();
-            if (i < lived) { ctx.arc(x, y, dotR, 0, Math.PI * 2); ctx.fillStyle = gold; ctx.fill(); }
-            else if (i === lived && s.weeksLived < s.totalWeeks) {
-              ctx.arc(x, y, dotR + 2.5, 0, Math.PI * 2); ctx.strokeStyle = gold; ctx.lineWidth = 2.4; ctx.stroke();
-            } else { ctx.arc(x, y, dotR * 0.8, 0, Math.PI * 2); ctx.fillStyle = dim; ctx.fill(); }
+          // Gold rule under the header.
+          ctx.strokeStyle = cardLine;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(340, 182);
+          ctx.lineTo(740, 182);
+          ctx.stroke();
+
+          // Section title + lived percentage — kept, above the numbers.
+          ctx.fillStyle = gold;
+          ctx.font = "600 24px Outfit, sans-serif";
+          ctx.fillText("L I F E   I N   N U M B E R S", W / 2, 228);
+          ctx.fillStyle = pale;
+          fitFont(s.pct.toFixed(1) + "% of the picture lived", W - 160, 46, "Marcellus, Georgia, serif", "");
+          ctx.fillText(s.pct.toFixed(1) + "% of the picture lived", W / 2, 282);
+          ctx.fillStyle = soft;
+          ctx.font = "300 25px Outfit, sans-serif";
+          ctx.fillText(fmt(s.weeksLeft) + " weeks still unwritten", W / 2, 320);
+
+          // Summary stats — the same values the page computes, in a
+          // clean 2-column grid. Fixed geometry guarantees the grid
+          // always ends well above the closing lines (see check below).
+          var sunB = (s.sunKm / 1e9).toFixed(1);
+          var galB = (s.galaxyKm / 1e9).toFixed(1);
+          var stats = [
+            { num: fmt(s.daysLived), label: "DAYS LIVED" },
+            { num: fmt(s.weeksLived), label: "WEEKS LIVED" },
+            { num: fmt(s.hoursLived), label: "HOURS LIVED" },
+            { num: fmt(s.secondsLived), label: "SECONDS LIVED" },
+            { num: fmt(s.heartbeats), label: "HEARTBEATS SO FAR" },
+            { num: fmt(s.breaths), label: "BREATHS TAKEN" },
+            { num: fmt(s.moons), label: "FULL MOONS SEEN" },
+            { num: fmt(s.sunrises), label: "SUNRISES SEEN" },
+            { num: s.sleepYears.toFixed(1) + " years", label: "SPENT ASLEEP" },
+            { num: fmt(s.dreams), label: "DREAMS DREAMED" },
+            { num: sunB + " billion km", label: "AROUND THE SUN" },
+            { num: galB + " billion km", label: "THROUGH THE GALAXY" }
+          ];
+          // Full-width final row for the light-years figure.
+          var lightStat = { num: s.lightYears.toFixed(1) + " light-years", label: "THE LIGHT OF YOUR FIRST DAY HAS TRAVELLED" };
+
+          var gridLeft = 64, gridTop = 356, gridW = W - gridLeft * 2;
+          var colGap = 20, rowGap = 14, colsN = 2;
+          var cellW = (gridW - colGap) / colsN; // 466
+          var cellH = 106;
+          var rowsN = Math.ceil(stats.length / colsN); // 6
+          var gridBottom = gridTop + rowsN * cellH + (rowsN - 1) * rowGap; // 356+636+70=1062
+
+          for (var i = 0; i < stats.length; i++) {
+            var r = Math.floor(i / colsN), c = i % colsN;
+            var cx = gridLeft + c * (cellW + colGap);
+            var cy = gridTop + r * (cellH + rowGap);
+            roundRectPath(cx, cy, cellW, cellH, 14);
+            ctx.fillStyle = cardFill; ctx.fill();
+            ctx.strokeStyle = cardLine; ctx.lineWidth = 1; ctx.stroke();
+            ctx.fillStyle = gold;
+            fitFont(stats[i].num, cellW - 28, 40, "Marcellus, Georgia, serif", "");
+            ctx.fillText(stats[i].num, cx + cellW / 2, cy + 52);
+            ctx.fillStyle = soft;
+            fitFont(stats[i].label, cellW - 28, 19, "Outfit, sans-serif", "600");
+            ctx.fillText(stats[i].label, cx + cellW / 2, cy + 84);
           }
 
-          var y = top + gridH + 70;
-          ctx.fillStyle = pale;
-          ctx.font = "52px Marcellus, Georgia, serif";
-          ctx.fillText(fmt(s.daysLived) + " days lived  ·  " + s.pct.toFixed(1) + "% of the picture", W / 2, y);
-          y += 52;
+          // Light-years row — full width, directly under the grid.
+          var lyY = gridBottom + 14; // 1076
+          var lyH = 92;
+          roundRectPath(gridLeft, lyY, gridW, lyH, 14);
+          ctx.fillStyle = cardFill; ctx.fill();
+          ctx.strokeStyle = cardLine; ctx.lineWidth = 1; ctx.stroke();
+          ctx.fillStyle = gold;
+          fitFont(lightStat.num, gridW - 40, 40, "Marcellus, Georgia, serif", "");
+          ctx.fillText(lightStat.num, W / 2, lyY + 44);
           ctx.fillStyle = soft;
-          ctx.font = "300 28px Outfit, sans-serif";
-          ctx.fillText(fmt(s.weeksLived) + " weeks in gold — " + fmt(s.weeksLeft) + " still unwritten", W / 2, y);
-          y += 46;
-          ctx.fillText(fmt(s.heartbeats) + " heartbeats  ·  " + fmt(s.moons) + " full moons", W / 2, y);
+          fitFont(lightStat.label, gridW - 40, 19, "Outfit, sans-serif", "600");
+          ctx.fillText(lightStat.label, W / 2, lyY + 72);
+          // Layout check: lyY + lyH = 1168, closing line baseline is
+          // H-102 = 1248 — 80px clear, nothing overlaps or clips.
 
           ctx.fillStyle = gold;
           ctx.font = "36px Marcellus, Georgia, serif";

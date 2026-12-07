@@ -971,8 +971,10 @@
           ctx.font = "600 24px Outfit, sans-serif";
           ctx.fillText("L I F E   I N   N U M B E R S", W / 2, 228);
           ctx.fillStyle = pale;
-          fitFont(s.pct.toFixed(1) + "% of the picture lived", W - 160, 46, "Marcellus, Georgia, serif", "");
-          ctx.fillText(s.pct.toFixed(1) + "% of the picture lived", W / 2, 282);
+          var lifeArticle = s.lifespan === 80 ? "an" : "a";
+          var pctLine = s.pct.toFixed(1) + "% of " + lifeArticle + " " + s.lifespan + "-year life lived";
+          fitFont(pctLine, W - 160, 46, "Marcellus, Georgia, serif", "");
+          ctx.fillText(pctLine, W / 2, 282);
           ctx.fillStyle = soft;
           ctx.font = "300 25px Outfit, sans-serif";
           ctx.fillText(fmt(s.weeksLeft) + " weeks still unwritten", W / 2, 320);

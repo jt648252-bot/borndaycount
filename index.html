@@ -10,11 +10,11 @@
 <meta name="author" content="BornDayCount"/>
 <meta name="robots" content="index, follow"/>
 <meta name="theme-color" content="#2563eb"/>
-<link rel="canonical" href="https://jt648252-bot.github.io/lifinityhub/"/>
+<link rel="canonical" href="https://jt648252-bot.github.io/borndaycount/"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='10' width='56' height='50' rx='10' fill='%232563eb'/%3E%3Crect x='4' y='10' width='56' height='14' rx='10' fill='%237c3aed'/%3E%3Ccircle cx='20' cy='38' r='5' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='38' r='5' fill='white'/%3E%3Ccircle cx='44' cy='38' r='5' fill='white' opacity='.7'/%3E%3Ccircle cx='26' cy='50' r='5' fill='white' opacity='.7'/%3E%3Ccircle cx='38' cy='50' r='5' fill='%23f59e0b'/%3E%3C/svg%3E"/>
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="en_US"/>
-<meta property="og:url" content="https://jt648252-bot.github.io/lifinityhub/"/>
+<meta property="og:url" content="https://jt648252-bot.github.io/borndaycount/"/>
 <meta property="og:site_name" content="BornDayCount"/>
 <meta property="og:title" content="BornDayCount — Your Birthday. Your Age. Your Story."/>
 <meta property="og:description" content="Discover Your Life in Numbers. Free age calculator, birthday countdown, days lived, day of birth, date difference and birthday card maker."/>
@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="BornDayCount — Discover Your Life in Numbers"/>
 <meta name="twitter:description" content="Calculate your exact age, count down to your next birthday, and see your life in numbers. Free, private, in your browser."/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"BornDayCount","url":"https://jt648252-bot.github.io/lifinityhub/","applicationCategory":"LifestyleApplication","operatingSystem":"Any (web browser)","inLanguage":"en","areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"United Kingdom"},{"@type":"Country","name":"Canada"},{"@type":"Country","name":"Australia"}],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online birthday, age, date and life-milestone calculators."}
+{"@context":"https://schema.org","@type":"WebApplication","name":"BornDayCount","url":"https://jt648252-bot.github.io/borndaycount/","applicationCategory":"LifestyleApplication","operatingSystem":"Any (web browser)","inLanguage":"en","areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"United Kingdom"},{"@type":"Country","name":"Canada"},{"@type":"Country","name":"Australia"}],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online birthday, age, date and life-milestone calculators."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my exact age?","acceptedAnswer":{"@type":"Answer","text":"Enter your date of birth in the BornDayCount age calculator. It shows your age in years, months and days, plus total weeks, days, hours, minutes and seconds, using exact calendar arithmetic including leap years."}},{"@type":"Question","name":"How many days have I lived?","acceptedAnswer":{"@type":"Answer","text":"The Days Lived Calculator counts exact whole calendar days from your birth date to today using UTC date arithmetic, so daylight-saving changes never add or steal a day."}},{"@type":"Question","name":"What day was I born?","acceptedAnswer":{"@type":"Answer","text":"Enter your birth date in the Day of Birth Calculator to see the weekday you were born, your zodiac sign, whether it was a leap year, and calendar facts about that date."}},{"@type":"Question","name":"Is my date of birth stored?","acceptedAnswer":{"@type":"Answer","text":"No. Every calculation happens in your own browser. Your birth date is never sent to a server, stored, or put in a URL."}},{"@type":"Question","name":"How are February 29 birthdays counted?","acceptedAnswer":{"@type":"Answer","text":"On BornDayCount, a February 29 birthday is observed on February 28 in non-leap years for countdown purposes. This convention is stated on the Birthday Countdown page."}}]}
@@ -727,7 +727,7 @@ function nextBirthday(dob,fromDate){
 }
 function kvGrid(el,items){el.innerHTML=items.map(function(i){return '<div class="kv"><div class="v">'+i[1]+'</div><div class="k">'+i[0]+"</div></div>"}).join("")}
 function shareTextGeneric(text){
-  var url="https://jt648252-bot.github.io/lifinityhub/";
+  var url="https://jt648252-bot.github.io/borndaycount/";
   var wa=$("shareWA"),fb=$("shareFB");
   if(wa)wa.href="https://wa.me/?text="+encodeURIComponent(text+" "+url);
   if(fb)fb.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);
@@ -878,7 +878,7 @@ $("exampleBtn").addEventListener("click",function(){var ex=new Date(1992,5,14);d
 $("againBtn").addEventListener("click",function(){if(pulseRaf)cancelAnimationFrame(pulseRaf);state=null;results.classList.remove("show");$("pctFill").style.width="0";window.scrollTo({top:0,behavior:reducedMotion?"auto":"smooth"});dobInput.focus()});
 function downloadCanvas(cv,filename){if(cv.toBlob){cv.toBlob(function(blob){if(!blob)return;var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)},"image/png")}}
 $("downloadBtn").addEventListener("click",function(){downloadCanvas($("posterCanvas"),"borndaycount-poster.png")});
-function openPoster(){var cv=$("posterCanvas");var win=null;try{win=window.open("","_blank")}catch(err){win=null}if(cv.toBlob){cv.toBlob(function(blob){if(!blob){if(win)win.close();return}var url=URL.createObjectURL(blob);if(win){win.location.href=url}else{window.open(url,"_blank")}setTimeout(function(){URL.revokeObjectURL(url)},60000)},"image/png")}else if(win){win.location.href=cv.toDataURL("image/png")}}
+function openPoster(){var cv=$("posterCanvas");var win=null;try{win=window.open("","_blank")}catch(err){win=null}if(cv.toBlob){cv.toBlob(function(blob){if(!blob){if(win)win.close();return}var url=URL.createObjectURL(blob);if(win){win.location.replace(url)}else{window.open(url,"_blank")}setTimeout(function(){URL.revokeObjectURL(url)},60000)},"image/png")}else if(win){win.location.replace(cv.toDataURL("image/png"))}}
 $("posterFrame").addEventListener("click",openPoster);
 $("posterFrame").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openPoster()}});
 
@@ -919,7 +919,7 @@ function cdTick(){
   $("cdProg").style.width=pct+"%";$("cdProgLabel").textContent=pct.toFixed(1)+"% of the way from your last birthday to your next.";
 }
 $("cdForm").addEventListener("submit",function(e){e.preventDefault();var dob=validateDob($("cdDob"),$("cdError"));if(!dob)return;cdDob=dob;$("cdResult").classList.add("show");if(cdTimer)clearInterval(cdTimer);cdTick();cdTimer=setInterval(cdTick,1000)});
-$("cdShare").addEventListener("click",function(){if(!cdDob)return;var t=nextBirthday(cdDob,new Date());var days=exactDaysBetween(new Date(),t);var text="My next birthday is "+fmtDateShort(t)+" — "+days+" days to go! Count down yours on BornDayCount:";var url="https://jt648252-bot.github.io/lifinityhub/";window.open("https://wa.me/?text="+encodeURIComponent(text+" "+url),"_blank","noopener")});
+$("cdShare").addEventListener("click",function(){if(!cdDob)return;var t=nextBirthday(cdDob,new Date());var days=exactDaysBetween(new Date(),t);var text="My next birthday is "+fmtDateShort(t)+" — "+days+" days to go! Count down yours on BornDayCount:";var url="https://jt648252-bot.github.io/borndaycount/";window.open("https://wa.me/?text="+encodeURIComponent(text+" "+url),"_blank","noopener")});
 $("nbForm").addEventListener("submit",function(e){e.preventDefault();var dob=validateDob($("nbDob"),$("nbError"));if(!dob)return;var now=new Date();var nb=nextBirthday(dob,now);var days=exactDaysBetween(now,nb);
   kvGrid($("nbGrid"),[["Next birthday",fmtDateShort(nb)],["Day of the week",nb.toLocaleDateString("en-US",{weekday:"long"})],["Days remaining",days===0?"Today!":fmt(days)],["You will turn",fmt(nb.getFullYear()-dob.getFullYear())+" years old"],["Born on",dob.toLocaleDateString("en-US",{weekday:"long"})],["Birth date",fmtDateShort(dob)]]);
   $("nbResult").classList.add("show");

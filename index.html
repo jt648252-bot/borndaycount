@@ -40,20 +40,38 @@ a{color:var(--primary)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
 /* Header */
 .topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.05rem;flex:none}
-.brand{font-weight:800;font-size:1.15rem;letter-spacing:-.01em}.brand span{color:var(--primary)}
-.tagline-sm{font-size:.72rem;color:var(--ink-soft);display:block;font-family:"Outfit";font-weight:500}
-nav.mainnav{display:none;gap:2px;margin-left:auto;flex-wrap:wrap}
-nav.mainnav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem;padding:9px 11px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center}
+.topbar-in{max-width:1080px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);min-width:0}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.9rem;flex:none}
+.brand{font-weight:800;font-size:1.02rem;letter-spacing:-.01em;white-space:nowrap}.brand span{color:var(--primary)}
+.tagline-sm{display:none}
+nav.mainnav{display:none;gap:2px;margin-left:auto;flex-wrap:nowrap;align-items:center}
+nav.mainnav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.84rem;padding:6px 9px;border-radius:8px;min-height:32px;display:inline-flex;align-items:center;white-space:nowrap}
 nav.mainnav a:hover{background:var(--surface2);color:var(--primary)}
+.nav-dropdown{position:relative}
+.nav-drop-btn{color:var(--ink);background:none;border:none;font:inherit;font-weight:600;font-size:.84rem;padding:6px 9px;border-radius:8px;min-height:32px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.nav-drop-btn:hover,.nav-drop-btn[aria-expanded="true"]{background:var(--surface2);color:var(--primary)}
+.nav-drop-btn .chev{font-size:.65rem;line-height:1}
+.nav-drop-menu{position:absolute;right:0;top:calc(100% + 8px);width:260px;min-width:260px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(15,30,61,.14),0 4px 12px rgba(15,30,61,.08);padding:8px;z-index:60;display:flex;flex-direction:column;gap:2px}
+html[data-theme="dark"] .nav-drop-menu{box-shadow:0 18px 40px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.35)}
+.nav-drop-menu[hidden]{display:none}
+nav.mainnav .nav-drop-menu a{display:flex;align-items:center;justify-content:flex-start;width:100%;box-sizing:border-box;padding:11px 16px;border-radius:9px;font-size:.9rem;font-weight:600;line-height:1.3;min-height:44px;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+nav.mainnav .nav-drop-menu a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary);opacity:.45;flex:none;margin-right:11px;transition:opacity .15s ease,background .15s ease}
+nav.mainnav .nav-drop-menu a:hover,nav.mainnav .nav-drop-menu a:focus-visible{background:var(--surface2);color:var(--primary);outline:none}
+nav.mainnav .nav-drop-menu a:hover::before,nav.mainnav .nav-drop-menu a:focus-visible::before{opacity:1;background:var(--accent)}
+nav.mainnav .nav-drop-menu a:active{background:var(--surface2);color:var(--primary)}
 @media(min-width:960px){nav.mainnav{display:flex}}
-.theme-btn,.menu-btn{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit;font-weight:600;font-size:.88rem;min-height:42px}
-@media(min-width:960px){.theme-btn{margin-left:6px}.menu-btn{display:none}}
-.mobile-nav{display:none;border-top:1px solid var(--line);padding:10px 20px 16px;background:var(--surface)}
-.mobile-nav.open{display:block}
-.mobile-nav a{display:block;color:var(--ink);text-decoration:none;font-weight:600;padding:11px 6px;border-bottom:1px solid var(--line)}
+.theme-btn,.menu-btn{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:6px 10px;cursor:pointer;font:inherit;font-weight:600;font-size:.82rem;min-height:34px;white-space:nowrap;flex:none}
+@media(min-width:960px){.theme-btn{margin-left:4px}.menu-btn{display:none}}
+@media(max-width:959px){.menu-btn{margin-left:0}}
+@media(max-width:480px){.topbar-in{padding:6px 12px;gap:8px}.logo-mark{width:28px;height:28px}.brand{font-size:.95rem}.theme-btn,.menu-btn{padding:5px 8px;font-size:.78rem}}
+.mobile-nav{display:none;border-top:1px solid var(--line);padding:8px 12px 12px;background:var(--surface);flex-direction:column}
+.mobile-nav.open{display:flex}
+.mobile-nav a{display:flex;align-items:center;width:100%;box-sizing:border-box;color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;line-height:1.3;padding:12px 16px;min-height:48px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.mobile-nav a:hover,.mobile-nav a:focus-visible{background:var(--surface2);color:var(--primary);outline:none}
+.mobile-nav a + a{border-top:1px solid var(--line)}
+.mobile-nav .nav-group-label{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:14px 16px 6px;margin-top:4px;border-top:1px solid var(--line)}
+.mobile-nav .nav-group-label + a{border-top:none}
 /* Hero */
 .hero{padding:44px 0 6px;text-align:center}
 .pill{display:inline-block;background:var(--surface2);color:var(--primary);font-weight:700;font-size:.8rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line)}
@@ -186,37 +204,107 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 .cookie-actions button{min-height:44px;padding:10px 22px;border-radius:10px;cursor:pointer;font:inherit;font-weight:700}
 .cookie-accept{background:var(--primary);color:#fff;border:none}.cookie-decline{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pct-fill{transition:none}}
+/* Mobile UX pass — small screens only; desktop layout unchanged */
+html,body{overflow-x:hidden}
+img,canvas,svg{max-width:100%}
+@media(max-width:959px){
+.theme-btn,.menu-btn{min-height:44px;padding:8px 12px}
+.mobile-nav a{display:flex;align-items:center;min-height:44px}
+.nav-drop-menu a{min-height:44px}
+}
+@media(max-width:640px){
+.wrap{padding:0 14px 56px}
+.hero{padding:28px 0 4px}
+.hero-btns{flex-direction:column;align-items:stretch}
+.hero-btns .btn{width:100%}
+section.block{margin-top:40px}
+.card{padding:18px 16px}
+.entry{margin-top:24px}
+input,select,textarea{font-size:16px;min-height:52px}
+textarea{min-height:0}
+label{margin-bottom:6px}
+.link-btn{min-height:44px}
+.tool-card{padding:16px}
+.step,.why,.fact{padding:16px}
+.calendar-card{padding:14px 10px 12px}
+.legend{gap:6px 14px;font-size:.82rem}
+.stats-grid{gap:10px}
+.stat{padding:14px 12px 12px;min-height:44px}
+.stat .what{font-size:.9rem}.stat .how{font-size:.8rem}
+.kv-grid{gap:10px}
+.kv{padding:12px 8px}
+.kv .v{font-size:1.08rem;overflow-wrap:anywhere}
+.count-big{flex-wrap:nowrap;gap:8px}
+.count-cell{flex:1 1 0;min-width:0;padding:12px 4px}
+.count-cell .v{font-size:1.4rem}
+.mile{padding:16px;gap:12px}
+.mile .date{font-size:1.05rem;overflow-wrap:anywhere}
+.summary-line{overflow-wrap:break-word}
+.share-row{flex-direction:column;align-items:stretch}
+.share-row .btn,.share-row .share-btn{width:100%;justify-content:center;min-height:48px}
+.poster-frame{max-width:100%!important}
+.subpage{padding-top:20px}
+.page-head{margin-bottom:20px}
+.faq details{padding:6px 14px}
+.faq summary{display:flex;align-items:center;min-height:44px}
+.explore-links a{flex:1 1 140px;justify-content:center}
+.modal-overlay{padding:12px}
+.modal-panel{padding:26px 20px 22px}
+.modal-close{width:44px;height:44px;top:4px;right:4px}
+.modal-num{overflow-wrap:anywhere}
+footer{margin-top:56px}
+footer nav a{min-height:44px}
+.cookie-banner{left:10px;right:10px;bottom:10px;padding:16px}
+.cookie-actions button{flex:1 1 120px}
+.note-box{padding:14px}
+.prose p,.prose li,.policy p,.policy li,.faq details p,.modal-desc{text-align:left}
+}
+@media(max-width:380px){
+.kv .v{font-size:1rem}
+.count-cell .v{font-size:1.25rem}
+.stat{padding:12px 10px 10px}
+}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="logo" href="#/" data-home-link aria-label="BornDayCount home"><span class="logo-mark" aria-hidden="true">B</span><span><span class="brand">Born<span>Day</span>Count</span><span class="tagline-sm">Your Birthday. Your Age. Your Story.</span></span></a>
+    <a class="logo" href="#/" data-home-link aria-label="BornDayCount home"><span class="logo-mark" aria-hidden="true">B</span><span class="brand">Born<span>Day</span>Count</span></a>
     <nav class="mainnav" aria-label="Main">
       <a href="#/" data-home-link>Home</a>
       <a href="#/age-calculator" data-page-link="age-calculator">Age Calculator</a>
       <a href="#/birthday-countdown" data-page-link="birthday-countdown">Birthday Countdown</a>
       <a href="#/life" data-page-link="life">Life in Numbers</a>
-      <a href="#/birthday-tools" data-page-link="birthday-tools">Birthday Tools</a>
-      <a href="#/date-calculators" data-page-link="date-calculators">Date Calculators</a>
-      <a href="#/birthday-facts" data-page-link="birthday-facts">Birthday Facts</a>
-      <a href="#/about" data-page-link="about">About</a>
+      <div class="nav-dropdown">
+        <button class="nav-drop-btn" id="toolsBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="toolsMenu">Tools <span class="chev" aria-hidden="true">&#9662;</span></button>
+        <div class="nav-drop-menu" id="toolsMenu" role="menu" hidden>
+          <a href="#/days-lived" data-page-link="days-lived" role="menuitem">Days Lived</a>
+          <a href="#/day-of-birth" data-page-link="day-of-birth" role="menuitem">Day of Birth</a>
+          <a href="#/compatibility" data-page-link="compatibility" role="menuitem">Compatibility</a>
+          <a href="#/date-difference" data-page-link="date-difference" role="menuitem">Date Difference</a>
+          <a href="#/next-birthday" data-page-link="next-birthday" role="menuitem">Next Birthday</a>
+          <a href="#/card-maker" data-page-link="card-maker" role="menuitem">Card Maker</a>
+          <a href="#/birthday-facts" data-page-link="birthday-facts" role="menuitem">Birthday Facts</a>
+        </div>
+      </div>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">Menu</button>
   </div>
-  <div class="mobile-nav" id="mobileNav">
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
     <a href="#/" data-home-link>Home</a>
     <a href="#/age-calculator" data-page-link="age-calculator">Age Calculator</a>
     <a href="#/birthday-countdown" data-page-link="birthday-countdown">Birthday Countdown</a>
     <a href="#/life" data-page-link="life">Life in Numbers</a>
-    <a href="#/birthday-tools" data-page-link="birthday-tools">Birthday Tools</a>
-    <a href="#/date-calculators" data-page-link="date-calculators">Date Calculators</a>
+    <div class="nav-group-label" aria-hidden="true">More tools</div>
+    <a href="#/days-lived" data-page-link="days-lived">Days Lived</a>
+    <a href="#/day-of-birth" data-page-link="day-of-birth">Day of Birth</a>
+    <a href="#/compatibility" data-page-link="compatibility">Compatibility</a>
+    <a href="#/date-difference" data-page-link="date-difference">Date Difference</a>
+    <a href="#/next-birthday" data-page-link="next-birthday">Next Birthday</a>
+    <a href="#/card-maker" data-page-link="card-maker">Card Maker</a>
     <a href="#/birthday-facts" data-page-link="birthday-facts">Birthday Facts</a>
-    <a href="#/about" data-page-link="about">About Us</a>
-    <a href="#/faq" data-page-link="faq">FAQ</a>
-    <a href="#/contact" data-page-link="contact">Contact</a>
-  </div>
+  </nav>
 </header>
 <div class="wrap">
 <main>
@@ -345,14 +433,14 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 <div id="view-pages" hidden>
 
 <article class="subpage" id="page-life" data-page="life" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Life in Numbers</h2><p>Your full life calendar, all 21 life statistics, milestones and poster live on the homepage calculator — enter your date of birth there and everything appears in place.</p></div>
   <p style="text-align:center"><a class="btn btn-primary" href="#/" data-home-link>Open the Life in Numbers calculator</a></p>
   <div class="note-box">The Life in Numbers view is the original, preserved experience: exact days lived (UTC calendar arithmetic), seconds = days &times; 86,400, distance around the Sun = seconds &times; 29.78 km/s, distance through the Galaxy = seconds &times; 220 km/s, and years = days &divide; 365.25. The dot calendar draws one dot per week against a 74-year default lifespan — the global average life expectancy of 73.5 years (World Bank, 2024), rounded to the nearest year.</div>
 </article>
 
 <article class="subpage" id="page-age-calculator" data-page="age-calculator" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Exact Age Calculator</h2><p>Your age in years, months and days — plus total months, weeks, days, hours, minutes and seconds. Free age calculator, exact calendar maths.</p></div>
   <form class="card tool-form" id="ageForm" novalidate>
     <div class="row c2">
@@ -370,7 +458,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-birthday-countdown" data-page="birthday-countdown" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Birthday Countdown</h2><p>Days until your birthday — counting down live, second by second.</p></div>
   <form class="card tool-form" id="cdForm" novalidate>
     <div><label for="cdDob">Date of birth</label><input type="date" id="cdDob" required/></div>
@@ -393,7 +481,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-next-birthday" data-page="next-birthday" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Next Birthday Finder</h2><p>Find the exact date of your next birthday, its weekday, and how many days away it is.</p></div>
   <form class="card tool-form" id="nbForm" novalidate>
     <div><label for="nbDob">Date of birth</label><input type="date" id="nbDob" required/></div>
@@ -405,7 +493,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-days-lived" data-page="days-lived" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Days Lived Calculator</h2><p>How many days have I lived? Exact totals — and the milestone days still to come.</p></div>
   <form class="card tool-form" id="dlForm" novalidate>
     <div><label for="dlDob">Date of birth</label><input type="date" id="dlDob" required/></div>
@@ -421,7 +509,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-day-of-birth" data-page="day-of-birth" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Day of Birth Calculator</h2><p>What day was I born? Your weekday, zodiac sign, leap-year status and calendar facts.</p></div>
   <form class="card tool-form" id="dobirthForm" novalidate>
     <div><label for="dobirthDate">Date of birth</label><input type="date" id="dobirthDate" required/></div>
@@ -433,7 +521,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-compatibility" data-page="compatibility" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Birthday Compatibility</h2><p>Compare two birth dates — calendar facts only.</p></div>
   <form class="card tool-form" id="compatForm" novalidate>
     <div class="row c2">
@@ -448,7 +536,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-date-difference" data-page="date-difference" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Date Difference Calculator</h2><p>The exact time between any two dates.</p></div>
   <form class="card tool-form" id="ddForm" novalidate>
     <div class="row c2">
@@ -466,7 +554,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-card-maker" data-page="card-maker" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Birthday Card Generator</h2><p>Make a personal birthday card — pick a theme, add a name and message, download as PNG. Free birthday card maker, no sign-up.</p></div>
   <form class="card tool-form" id="cardForm" novalidate>
     <div><label for="cardName">Recipient name</label><input type="text" id="cardName" maxlength="40" placeholder="e.g. Ayesha" required/></div>
@@ -496,7 +584,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-birthday-tools" data-page="birthday-tools" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Birthday Tools</h2><p>Everything for birthdays — countdowns, finders, comparisons and cards.</p></div>
   <div class="tools-grid">
     <a class="tool-card" href="#/birthday-countdown" data-page-link="birthday-countdown"><span class="ic" style="background:#7c3aed">&#9200;</span><h3>Birthday Countdown</h3><p>Live ticking countdown to your next birthday.</p></a>
@@ -509,7 +597,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-date-calculators" data-page="date-calculators" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Date Calculators</h2><p>Exact answers about ages, days and the time between dates.</p></div>
   <div class="tools-grid">
     <a class="tool-card" href="#/age-calculator" data-page-link="age-calculator"><span class="ic" style="background:#2563eb">&#128197;</span><h3>Age Calculator</h3><p>Exact age in years, months, days and totals down to seconds.</p></a>
@@ -520,7 +608,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-birthday-facts" data-page="birthday-facts" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Birthday Facts</h2><p>Only timeless, verifiable calendar facts — checked against how the calendar actually works.</p></div>
   <div class="fact-list">
     <div class="fact"><h3>Why leap years exist</h3><p>Earth takes about 365.25 days to orbit the Sun. The calendar adds a 29th day to February roughly every four years to catch up. The full rule: a year is a leap year if it is divisible by 4 — except century years, which are leap years only if divisible by 400. So 2000 was a leap year, but 1900 was not.</p></div>
@@ -535,7 +623,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-about" data-page="about" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>About BornDayCount</h2><p>Your Birthday. Your Age. Your Story.</p></div>
   <div class="prose">
     <p>BornDayCount is a free birthday, age and life-milestone platform. It helps you calculate your exact age, count down to your next birthday, discover how many days you have lived, find the weekday you were born, compare birth dates, work out the time between any two dates, and create personal birthday cards — all in one place, all free.</p>
@@ -546,7 +634,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-how" data-page="how" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>How BornDayCount works</h2><p>The maths behind every number, in plain language.</p></div>
   <div class="prose">
     <h3>Exact counts</h3>
@@ -570,7 +658,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-faq" data-page="faq" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Frequently asked questions</h2></div>
   <div class="faq">
     <details><summary>How many weeks are in a lifetime?</summary><p>A 74-year life holds about 3,848 weeks — 52 for each year. 74 years is the default because it is the global average life expectancy at birth: 73.5 years (World Bank, 2024), rounded to the nearest year.</p></details>
@@ -584,7 +672,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-privacy" data-page="privacy" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Privacy Policy</h2><p class="updated">Last updated: December 7, 2026</p></div>
   <div class="policy">
     <p>The short version: <strong>the date of birth you enter never leaves your device</strong>, and BornDayCount keeps no database of visitors.</p>
@@ -603,7 +691,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-terms" data-page="terms" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Terms and Conditions</h2><p>The simple terms for using BornDayCount, free for personal use.</p></div>
   <div class="policy">
     <p>By using BornDayCount you agree to these terms. BornDayCount is provided free of charge for personal, non-commercial use — you are welcome to share your poster, cards and screenshots wherever you like.</p>
@@ -614,7 +702,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-cookies" data-page="cookies" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Cookie Policy</h2></div>
   <div class="policy">
     <p>BornDayCount does not set tracking or advertising cookies. The only choice the site remembers is your answer to the cookie notice, and it is held in memory for the current visit only — it is not written to a cookie or any other storage on your device.</p>
@@ -624,7 +712,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-disclaimer" data-page="disclaimer" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Disclaimer</h2></div>
   <div class="policy">
     <p>BornDayCount's calculators are provided for information, reflection and entertainment. Exact date arithmetic is used for calendars, ages, day counts and milestone dates. Body and lifestyle statistics (heartbeats, breaths, blinks, steps, meals, dreams, sleep) are estimates from published averages and will differ for every individual; they are not medical or scientific measurements. Zodiac signs are shown as a calendar tradition, for interest only. Nothing on this site is professional advice of any kind.</p>
@@ -632,7 +720,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 </article>
 
 <article class="subpage" id="page-contact" data-page="contact" hidden>
-  <a class="back-link" href="#/" data-home-link>&larr; Back to home</a>
+  <a class="back-link" href="#/" data-back-link>&larr; Back to home</a>
   <div class="page-head"><h2>Contact</h2><p>How to reach the BornDayCount owner.</p></div>
   <div class="policy">
     <p>Questions about BornDayCount, this Privacy Policy, or a poster or card you made can be sent to the site owner <strong>through the channel where this site was shared with you</strong> — for example, the Facebook Page, TikTok or WhatsApp thread where you found the link.</p>
@@ -1031,18 +1119,33 @@ var homeView=document.getElementById("view-home"),pagesView=document.getElementB
 if(!homeView||!pagesView)return;
 var pages=pagesView.querySelectorAll("[data-page]");
 function routeFromHash(){var h=window.location.hash||"";if(h.indexOf("#/")!==0)return"";return h.slice(2).split(/[?#]/)[0]}
+var currentRoute=routeFromHash();
+var viewStack=[];
+function closeMenus(){var mn=document.getElementById("mobileNav");if(mn)mn.classList.remove("open");var mb=document.getElementById("menuBtn");if(mb)mb.setAttribute("aria-expanded","false");var tm=document.getElementById("toolsMenu");if(tm)tm.hidden=true;var tb=document.getElementById("toolsBtn");if(tb)tb.setAttribute("aria-expanded","false")}
 function show(route){var found=false;for(var i=0;i<pages.length;i++){if(pages[i].getAttribute("data-page")===route){found=true;break}}
   if(found){homeView.hidden=true;pagesView.hidden=false;for(var j=0;j<pages.length;j++){pages[j].hidden=pages[j].getAttribute("data-page")!==route}document.title=TITLES[route]||HOME_TITLE}
   else{homeView.hidden=false;pagesView.hidden=true;for(var k=0;k<pages.length;k++)pages[k].hidden=true;document.title=HOME_TITLE;window.dispatchEvent(new Event("resize"))}
-  var mn=document.getElementById("mobileNav");if(mn)mn.classList.remove("open");
+  currentRoute=found?route:"";
+  closeMenus();
   window.scrollTo(0,0)}
 function setHash(route){var target=route?"#/"+route:"#/" ;try{if(window.location.hash!==target)history.pushState(null,"",target)}catch(err){}}
-function navigate(route){show(route);setHash(route)}
-document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="A"){var page=t.getAttribute("data-page-link");if(page!==null&&page!==undefined){e.preventDefault();navigate(page);return}if(t.hasAttribute("data-home-link")){e.preventDefault();navigate("");return}}t=t.parentNode}});
-window.addEventListener("hashchange",function(){show(routeFromHash())});
+function navigate(route){if(route!==currentRoute)viewStack.push(currentRoute);show(route);setHash(route)}
+function goBack(){var target=viewStack.length?viewStack.pop():"";show(target);setHash(target)}
+document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="A"){if(t.hasAttribute("data-back-link")){e.preventDefault();goBack();return}var page=t.getAttribute("data-page-link");if(page!==null&&page!==undefined){e.preventDefault();navigate(page);return}if(t.hasAttribute("data-home-link")){e.preventDefault();navigate("");return}}t=t.parentNode}});
+window.addEventListener("hashchange",function(){var r=routeFromHash();if(r===currentRoute)return;
+  if(viewStack.length&&viewStack[viewStack.length-1]===r){viewStack.pop()}
+  else if(r!==currentRoute){viewStack.push(currentRoute)}
+  show(r)});
 var menuBtn=document.getElementById("menuBtn"),mobileNav=document.getElementById("mobileNav");
 if(menuBtn&&mobileNav){menuBtn.addEventListener("click",function(){var open=mobileNav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",open?"true":"false")})}
-show(routeFromHash());
+var toolsBtn=document.getElementById("toolsBtn"),toolsMenu=document.getElementById("toolsMenu");
+function closeTools(){if(toolsMenu)toolsMenu.hidden=true;if(toolsBtn)toolsBtn.setAttribute("aria-expanded","false")}
+if(toolsBtn&&toolsMenu){
+  toolsBtn.addEventListener("click",function(e){e.stopPropagation();var willOpen=toolsMenu.hidden;toolsMenu.hidden=!willOpen;toolsBtn.setAttribute("aria-expanded",willOpen?"true":"false")});
+  document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.classList&&t.classList.contains("nav-dropdown"))return;t=t.parentNode}closeTools()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeTools()});
+}
+show(currentRoute);
 })();
 </script>
 <script>

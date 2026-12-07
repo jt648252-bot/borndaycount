@@ -31,18 +31,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet"/>
 <style>
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
-:root{--bg:#f7f8fc;--surface:#ffffff;--surface2:#eef2ff;--ink:#0f1e3d;--ink-soft:#4b5872;--primary:#2563eb;--primary-d:#1d4ed8;--secondary:#7c3aed;--accent:#f59e0b;--accent2:#ea580c;--line:#dde3f0;--field:#ffffff;--error:#b3352b;--shadow:0 10px 30px rgba(15,30,61,.08);--radius:16px;color-scheme:light}
-html[data-theme="dark"]{--bg:#0a1226;--surface:#121e3d;--surface2:#1a2a52;--ink:#eef2ff;--ink-soft:#a8b4d4;--line:#2a3a63;--field:#16244a;--error:#ff9a8a;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}
+:root{--bg:#f7f8fc;--surface:#ffffff;--surface2:#eef2ff;--ink:#0f1e3d;--ink-soft:#4b5872;--primary:#2563eb;--primary-d:#1d4ed8;--on-primary:#ffffff;--secondary:#7c3aed;--on-secondary:#ffffff;--accent:#f59e0b;--accent-d:#fbbf24;--accent2:#ea580c;--link:#2563eb;--line:#dde3f0;--field:#ffffff;--error:#b3352b;--shadow:0 10px 30px rgba(15,30,61,.08);--radius:16px;color-scheme:light}
+html[data-theme="dark"]{--bg:#0a1128;--surface:#131e3d;--surface2:#1c2b52;--ink:#eef2ff;--ink-soft:#9aa8c7;--primary:#f5b82e;--primary-d:#dfa00f;--on-primary:#0a1128;--secondary:#38bdf8;--on-secondary:#0a1128;--accent:#38bdf8;--accent-d:#7dd3fc;--accent2:#f5b82e;--link:#38bdf8;--line:#2b3a63;--field:#0f1933;--error:#ff9a8a;--shadow:0 10px 30px rgba(0,0,0,.45);color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Outfit",system-ui,sans-serif;font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.brand{font-family:"Sora","Outfit",sans-serif}
-a{color:var(--primary)}
+a{color:var(--link)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
 /* Header */
 .topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:1080px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);min-width:0}
-.logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.9rem;flex:none}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:var(--on-primary);font-weight:800;font-size:.9rem;flex:none}
 .brand{font-weight:800;font-size:1.02rem;letter-spacing:-.01em;white-space:nowrap}.brand span{color:var(--primary)}
 .tagline-sm{display:none}
 nav.mainnav{display:none;gap:2px;margin-left:auto;flex-wrap:nowrap;align-items:center}
@@ -80,10 +80,10 @@ h1 .grad{color:var(--primary)} h1 .grad2{color:var(--secondary)}
 .lede{font-size:clamp(1.02rem,2.5vw,1.22rem);color:var(--ink-soft);max-width:640px;margin:0 auto}
 .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:12px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;border:none}
-.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-d)}
+.btn-primary{background:var(--primary);color:var(--on-primary)}.btn-primary:hover{background:var(--primary-d);color:var(--on-primary)}
 .btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
-.btn-accent{background:var(--accent);color:#231a02}.btn-accent:hover{background:#fbbf24}
-.btn-purple{background:var(--secondary);color:#fff}
+.btn-accent{background:var(--accent);color:#0a1128}.btn-accent:hover{background:var(--accent-d)}
+.btn-purple{background:var(--secondary);color:var(--on-secondary)}.btn-purple:hover{filter:brightness(1.07)}
 /* Cards & forms */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
 .entry{margin:32px auto 0;max-width:680px;text-align:left}
@@ -202,7 +202,7 @@ footer .motto{font-family:"Sora";font-weight:700;font-size:1.1rem;color:var(--in
 .cookie-banner p{margin:0 0 12px;font-size:.92rem;color:var(--ink-soft)}.cookie-banner p strong{color:var(--ink)}
 .cookie-actions{display:flex;flex-wrap:wrap;gap:10px}
 .cookie-actions button{min-height:44px;padding:10px 22px;border-radius:10px;cursor:pointer;font:inherit;font-weight:700}
-.cookie-accept{background:var(--primary);color:#fff;border:none}.cookie-decline{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}
+.cookie-accept{background:var(--primary);color:var(--on-primary);border:none}.cookie-decline{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pct-fill{transition:none}}
 /* Mobile UX pass — small screens only; desktop layout unchanged */
 html,body{overflow-x:hidden}
@@ -849,7 +849,7 @@ function drawCalendar(pulse){
   var cols=52,rows=state.lifespan;var gap=Math.max(2,cssW*0.004);var cell=(cssW-gap*(cols-1))/cols;var cssH=rows*cell+(rows-1)*gap;
   var dpr=window.devicePixelRatio||1;canvas.width=Math.round(cssW*dpr);canvas.height=Math.round(cssH*dpr);canvas.style.height=cssH+"px";
   var ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
-  var dark=isDark();var livedCol="#2563eb";var empty=dark?"rgba(238,242,255,0.14)":"rgba(15,30,61,0.12)";var ring="#f59e0b";
+  var dark=isDark();var livedCol=dark?"#f5b82e":"#2563eb";var empty=dark?"rgba(71,90,138,0.5)":"rgba(15,30,61,0.12)";var ring=dark?"#38bdf8":"#f59e0b";
   var total=state.totalWeeks,lived=Math.min(state.weeksLived,total);
   for(var i=0;i<total;i++){var r=Math.floor(i/cols),c=i%cols;var x=c*(cell+gap)+cell/2,y=r*(cell+gap)+cell/2;ctx.beginPath();
     if(i<lived){ctx.arc(x,y,cell*0.42,0,Math.PI*2);ctx.fillStyle=livedCol;ctx.fill()}

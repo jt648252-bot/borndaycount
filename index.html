@@ -236,7 +236,10 @@
       .poster-frame {
         margin: 0 auto; max-width: 380px; border-radius: 14px; overflow: hidden;
         box-shadow: 0 24px 60px rgba(0,0,0,0.35); border: 1px solid rgba(217,171,60,0.35);
+        cursor: pointer;
       }
+      .poster-frame:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+      .poster-hint { margin: 14px auto 0; font-size: 0.9rem; color: var(--ink-soft); }
       #posterCanvas { display: block; width: 100%; height: auto; }
       .download-btn {
         margin-top: 22px; min-height: 52px; padding: 12px 30px;
@@ -447,9 +450,10 @@
             <h2>Your poster</h2>
             <p>Your life in numbers as a gold-on-black poster — save it, set it as your status, or send it to someone whose birthday is coming.</p>
           </div>
-          <div class="poster-frame">
+          <div class="poster-frame" id="posterFrame" role="button" tabindex="0" title="Open the poster full-size in a new tab" aria-label="Open the poster full-size in a new tab">
             <canvas id="posterCanvas" width="1080" height="1350" role="img" aria-label="Poster preview of your life in numbers summary"></canvas>
           </div>
+          <p class="poster-hint">Tap the poster to open it full-size in a new tab.</p>
           <button class="download-btn" id="downloadBtn" type="button">Download poster (PNG)</button>
           <button class="again-btn" id="againBtn" type="button">Check another birthday</button>
         </section>
@@ -1116,6 +1120,40 @@
           document.getElementById("pctFill").style.width = "0";
           window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
           dobInput.focus();
+        });
+
+        // Clicking the poster opens it as a full-size image in a new tab.
+        // The blank tab is opened synchronously inside the tap handler so
+        // popup blockers treat it as user-initiated; the poster PNG is
+        // then loaded into it once the canvas blob is ready. If a browser
+        // still blocks the tab, the Download button below remains the
+        // fallback — it is unchanged.
+        function openPosterInNewTab() {
+          var cv = document.getElementById("posterCanvas");
+          var win = null;
+          try { win = window.open("", "_blank"); } catch (err) { win = null; }
+          if (cv.toBlob) {
+            cv.toBlob(function (blob) {
+              if (!blob) { if (win) win.close(); return; }
+              var url = URL.createObjectURL(blob);
+              if (win) {
+                win.location.href = url;
+              } else {
+                window.open(url, "_blank");
+              }
+              setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+            }, "image/png");
+          } else if (win) {
+            win.location.href = cv.toDataURL("image/png");
+          }
+        }
+        var posterFrame = document.getElementById("posterFrame");
+        posterFrame.addEventListener("click", openPosterInNewTab);
+        posterFrame.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openPosterInNewTab();
+          }
         });
 
         document.getElementById("downloadBtn").addEventListener("click", function () {

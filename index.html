@@ -218,6 +218,46 @@
       .stat .num { font-family: "Marcellus", Georgia, serif; font-size: clamp(1.05rem, 4.8vw, 2rem); line-height: 1.12; color: var(--gold); white-space: nowrap; overflow: hidden; word-break: normal; overflow-wrap: normal; letter-spacing: -0.01em; }
       .stat .what { font-weight: 600; margin-top: 6px; font-size: 0.98rem; }
       .stat .how { color: var(--ink-soft); font-size: 0.85rem; margin-top: 3px; }
+      .stat { position: relative; cursor: pointer; transition: border-color 0.18s ease, transform 0.18s ease; }
+      .stat:hover, .stat:focus-visible { border-color: var(--gold); transform: translateY(-2px); outline: none; }
+      .stat .more {
+        position: absolute; top: 10px; right: 14px;
+        font-family: "Marcellus", Georgia, serif; font-size: 1.25rem; line-height: 1;
+        color: var(--gold); opacity: 0.55;
+      }
+      .stat:hover .more, .stat:focus-visible .more { opacity: 1; }
+
+      /* ---------- Stat detail modal ---------- */
+      body.modal-open { overflow: hidden; }
+      .modal-overlay {
+        position: fixed; inset: 0; z-index: 80;
+        background: rgba(10, 9, 6, 0.62);
+        display: flex; align-items: center; justify-content: center;
+        padding: 20px;
+      }
+      .modal-overlay[hidden] { display: none; }
+      .modal-panel {
+        position: relative; width: 100%; max-width: 420px;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4);
+        padding: 30px 28px 26px; text-align: center;
+        animation: modal-in 0.22s ease;
+      }
+      @keyframes modal-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+      .modal-num { font-family: "Marcellus", Georgia, serif; font-size: clamp(1.7rem, 7vw, 2.5rem); line-height: 1.12; color: var(--gold); }
+      .modal-what { font-weight: 600; font-size: 1.08rem; margin-top: 8px; }
+      .modal-desc { color: var(--ink-soft); font-size: 0.98rem; margin: 10px 0 0; }
+      .modal-close {
+        position: absolute; top: 8px; right: 8px;
+        width: 40px; height: 40px; min-height: 40px;
+        border: none; border-radius: 50%; cursor: pointer;
+        background: transparent; color: var(--ink-soft);
+        font-size: 1.5rem; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .modal-close:hover { color: var(--ink); background: var(--dot-empty); }
+      @media (prefers-reduced-motion: reduce) { .modal-panel { animation: none; } .stat { transition: none; } }
 
       .miles { display: grid; grid-template-columns: 1fr; gap: 14px; }
       @media (min-width: 720px) { .miles { grid-template-columns: 1fr 1fr; } }
@@ -432,7 +472,7 @@
         <section class="block">
           <div class="block-head">
             <h2>Your life in numbers</h2>
-            <p>Counted from the day you were born to today.</p>
+            <p>Counted from the day you were born to today. Tap any card to see what the number means.</p>
           </div>
           <div class="stats-grid" id="statsGrid"></div>
         </section>
@@ -661,6 +701,15 @@
 
     </div>
 
+    <div class="modal-overlay" id="statModal" hidden>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="statModalWhat">
+        <button class="modal-close" id="statModalClose" type="button" aria-label="Close">&times;</button>
+        <div class="modal-num" id="statModalNum"></div>
+        <div class="modal-what" id="statModalWhat"></div>
+        <p class="modal-desc" id="statModalDesc"></p>
+      </div>
+    </div>
+
     <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
       <p><strong>A quick word on cookies.</strong> LifeDots itself stores nothing — your date of birth never leaves this device. If you accept, advertising partners such as Google may use cookies to personalise ads, as described in our <a href="#/privacy" data-page-link="privacy">Privacy Policy</a>. Your choice lasts for this visit only.</p>
       <div class="cookie-actions">
@@ -722,6 +771,7 @@
 
         var state = null;
         var pulseRaf = null;
+        var statCards = [];
 
         function compute(dob, lifespanYears) {
           var now = new Date();
@@ -825,30 +875,31 @@
           var sunBillions = s.sunKm / 1e9;
           var galaxyBillions = s.galaxyKm / 1e9;
           var cards = [
-            { num: fmt(s.daysLived), what: "days old today", how: "Every one of them already counted in your calendar." },
-            { num: fmt(s.weeksLived), what: "weeks lived", how: "One gold dot for each week on your Life Calendar." },
-            { num: fmt(s.monthsLived), what: "months lived", how: "Counted from your birth date — about 30.44 days per month." },
-            { num: fmt(s.hoursLived), what: "hours lived", how: "24 hours for every day since you were born." },
-            { num: fmt(s.minutesLived), what: "minutes lived", how: "1,440 minutes in every one of your days." },
-            { num: fmt(s.secondsLived), what: "seconds lived", how: "86,400 seconds a day — your billionth is in the milestones below." },
-            { num: fmt(s.heartbeats), what: "heartbeats so far", how: "Estimate — at an average resting rate of 72 beats a minute." },
-            { num: fmt(s.breaths), what: "breaths taken", how: "Estimate — roughly 12 a minute, awake and asleep." },
-            { num: fmt(s.blinks), what: "eye blinks", how: "Estimate — about 14,400 a day, based on 15 blinks a minute while awake." },
-            { num: fmt(s.sunrises), what: "sunrises seen", how: "One for every morning since the day you arrived." },
-            { num: fmt(s.moons), what: "full moons seen", how: "One every 29.5 days since you arrived." },
-            { num: fmt(s.seasons), what: "seasons passed", how: "Four seasons a year — spring, summer, autumn and winter." },
-            { num: sunBillions.toFixed(1) + " billion km", what: "travelled around the Sun", how: "Riding Earth at 29.78 km every second." },
-            { num: galaxyBillions.toFixed(1) + " billion km", what: "travelled through the Galaxy", how: "The Sun carries us around the Milky Way at about 220 km a second." },
-            { num: s.lightYears.toFixed(1), what: "light-years away — the light of your first day", how: "Light from the day you were born has been travelling ever since — it is now this far from Earth." },
-            { num: fmt(s.meals), what: "meals eaten", how: "Estimate — at 3 meals a day since birth." },
-            { num: fmt(s.steps), what: "steps walked", how: "Estimate — at an average of 7,500 steps a day. Your real total will vary a lot." },
-            { num: fmt(s.dreams), what: "dreams dreamed", how: "Estimate — about 5 dreams a night during REM sleep." },
-            { num: s.dreamYears.toFixed(1) + " years", what: "spent dreaming", how: "Estimate — about 2 hours of dreaming each night." },
-            { num: s.sleepYears.toFixed(1) + " years", what: "spent asleep", how: "About a third of every life — make the waking dots count." }
+            { num: fmt(s.daysLived), what: "days old today", how: "Every one of them already counted in your calendar.", desc: "The exact number of whole calendar days from your birth date to today. Every other number on this page starts from this count." },
+            { num: fmt(s.weeksLived), what: "weeks lived", how: "One gold dot for each week on your Life Calendar.", desc: "Your days lived divided by 7, rounded down. Each one is a gold dot on your Life Calendar above." },
+            { num: fmt(s.monthsLived), what: "months lived", how: "Counted from your birth date — about 30.44 days per month.", desc: "Your days lived divided by 30.44 — the average length of a month in a 365.25-day year." },
+            { num: fmt(s.hoursLived), what: "hours lived", how: "24 hours for every day since you were born.", desc: "Your days lived multiplied by 24 — every hour since you were born, awake and asleep." },
+            { num: fmt(s.minutesLived), what: "minutes lived", how: "1,440 minutes in every one of your days.", desc: "Your days lived multiplied by 1,440 — the number of minutes in a single day." },
+            { num: fmt(s.secondsLived), what: "seconds lived", how: "86,400 seconds a day — your billionth is in the milestones below.", desc: "Your days lived multiplied by 86,400. Your 1-billionth second is one of the milestone dates below." },
+            { num: fmt(s.heartbeats), what: "heartbeats so far", how: "Estimate — at an average resting rate of 72 beats a minute.", desc: "An estimate: 72 beats a minute at rest, multiplied by every minute you have lived. Your real total varies with activity and fitness." },
+            { num: fmt(s.breaths), what: "breaths taken", how: "Estimate — roughly 12 a minute, awake and asleep.", desc: "An estimate: roughly 12 breaths a minute, awake and asleep, for every minute you have lived." },
+            { num: fmt(s.blinks), what: "eye blinks", how: "Estimate — about 14,400 a day, based on 15 blinks a minute while awake.", desc: "An estimate: about 15 blinks a minute across 16 waking hours — roughly 14,400 blinks a day." },
+            { num: fmt(s.sunrises), what: "sunrises seen", how: "One for every morning since the day you arrived.", desc: "One sunrise for every day you have lived — a new morning for each day since you arrived." },
+            { num: fmt(s.moons), what: "full moons seen", how: "One every 29.5 days since you arrived.", desc: "Your days lived divided by 29.5 — the average time between one full moon and the next." },
+            { num: fmt(s.seasons), what: "seasons passed", how: "Four seasons a year — spring, summer, autumn and winter.", desc: "Your days lived divided by about 91.3 days — one quarter of a year for each season that has passed." },
+            { num: sunBillions.toFixed(1) + " billion km", what: "travelled around the Sun", how: "Riding Earth at 29.78 km every second.", desc: "Your exact seconds lived multiplied by 29.78 km — Earth's average speed as it carries you around the Sun." },
+            { num: galaxyBillions.toFixed(1) + " billion km", what: "travelled through the Galaxy", how: "The Sun carries us around the Milky Way at about 220 km a second.", desc: "Your exact seconds lived multiplied by 220 km — the Sun's speed around the centre of the Milky Way, carrying Earth with it." },
+            { num: s.lightYears.toFixed(1), what: "light-years away — the light of your first day", how: "Light from the day you were born has been travelling ever since — it is now this far from Earth.", desc: "Your age in years. Light travels one light-year per year, so the light that left Earth on the day you were born is now this far away." },
+            { num: fmt(s.meals), what: "meals eaten", how: "Estimate — at 3 meals a day since birth.", desc: "An estimate: 3 meals a day for every day since you were born." },
+            { num: fmt(s.steps), what: "steps walked", how: "Estimate — at an average of 7,500 steps a day. Your real total will vary a lot.", desc: "An estimate: an average of 7,500 steps a day. Your real total depends a lot on your work and habits." },
+            { num: fmt(s.dreams), what: "dreams dreamed", how: "Estimate — about 5 dreams a night during REM sleep.", desc: "An estimate: about 5 dreams a night during REM sleep, for every night you have lived." },
+            { num: s.dreamYears.toFixed(1) + " years", what: "spent dreaming", how: "Estimate — about 2 hours of dreaming each night.", desc: "An estimate: about 2 hours of dreaming each night, added up across your whole life so far." },
+            { num: s.sleepYears.toFixed(1) + " years", what: "spent asleep", how: "About a third of every life — make the waking dots count.", desc: "About a third of each day asleep — roughly 8 hours in every 24 — added up over your life so far." }
           ];
+          statCards = cards;
           var grid = document.getElementById("statsGrid");
-          grid.innerHTML = cards.map(function (c) {
-            return '<div class="stat"><div class="num">' + c.num + '</div><div class="what">' + c.what + '</div><div class="how">' + c.how + "</div></div>";
+          grid.innerHTML = cards.map(function (c, i) {
+            return '<div class="stat" role="button" tabindex="0" data-stat-idx="' + i + '" aria-haspopup="dialog" aria-label="' + c.what + ' — tap for a short explanation"><span class="more" aria-hidden="true">&rsaquo;</span><div class="num">' + c.num + '</div><div class="what">' + c.what + '</div><div class="how">' + c.how + "</div></div>";
           }).join("");
           // Fit each big number on one line: shrink only the numbers that
           // would overflow their card, so nothing wraps mid-number.
@@ -871,6 +922,55 @@
             }
           });
         }
+
+        /* ---------- Stat detail modal (one modal, content swaps per card) ---------- */
+        var statModal = document.getElementById("statModal");
+        var statModalNum = document.getElementById("statModalNum");
+        var statModalWhat = document.getElementById("statModalWhat");
+        var statModalDesc = document.getElementById("statModalDesc");
+        var statModalClose = document.getElementById("statModalClose");
+        var lastStatCard = null;
+
+        function openStatModal(idx, cardEl) {
+          var c = statCards[idx];
+          if (!c) return;
+          statModalNum.textContent = c.num;
+          statModalWhat.textContent = c.what;
+          statModalDesc.textContent = c.desc;
+          lastStatCard = cardEl || null;
+          statModal.hidden = false;
+          document.body.classList.add("modal-open");
+          statModalClose.focus();
+        }
+        function closeStatModal() {
+          statModal.hidden = true;
+          document.body.classList.remove("modal-open");
+          if (lastStatCard) { lastStatCard.focus(); lastStatCard = null; }
+        }
+        var statsGridEl = document.getElementById("statsGrid");
+        statsGridEl.addEventListener("click", function (e) {
+          var t = e.target;
+          while (t && t !== statsGridEl) {
+            if (t.classList && t.classList.contains("stat")) {
+              openStatModal(parseInt(t.getAttribute("data-stat-idx"), 10), t);
+              return;
+            }
+            t = t.parentNode;
+          }
+        });
+        statsGridEl.addEventListener("keydown", function (e) {
+          if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("stat")) {
+            e.preventDefault();
+            openStatModal(parseInt(e.target.getAttribute("data-stat-idx"), 10), e.target);
+          }
+        });
+        statModalClose.addEventListener("click", closeStatModal);
+        statModal.addEventListener("click", function (e) {
+          if (e.target === statModal) closeStatModal();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !statModal.hidden) closeStatModal();
+        });
 
         /* ---------- Milestones ---------- */
         function renderMilestones(s) {

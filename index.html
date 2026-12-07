@@ -567,6 +567,7 @@
             <li><strong>Days old:</strong> the exact number of whole calendar days from the date of birth you entered to today — counted day by day, never rounded to whole years. Every time and distance figure below starts from this exact day count.</li>
             <li><strong>Weeks lived:</strong> days lived ÷ 7, rounded down — one for each gold dot.</li>
             <li><strong>Months lived:</strong> days lived ÷ 30.436875 (the average month length in a 365.25-day year).</li>
+            <li><strong>Years lived:</strong> days lived ÷ 365.25 — the average length of a year once leap years are included — shown to one decimal place, so it gives your precise age rather than just your last birthday.</li>
             <li><strong>Hours lived:</strong> days lived × 24. <strong>Minutes lived:</strong> days lived × 1,440. <strong>Seconds lived:</strong> days lived × 86,400.</li>
             <li><strong>Sunrises seen:</strong> one per day lived.</li>
             <li><strong>Full moons seen:</strong> days lived ÷ 29.53 — the average time between full moons.</li>
@@ -795,6 +796,7 @@
           return {
             dob: dob, now: now, lifespan: lifespanYears,
             daysLived: daysLived,
+            yearsLived: daysLived / 365.25,
             weeksLived: weeksLived,
             totalWeeks: totalWeeks,
             weeksLeft: Math.max(0, totalWeeks - weeksLived),
@@ -884,9 +886,10 @@
           var sunBillions = s.sunKm / 1e9;
           var galaxyBillions = s.galaxyKm / 1e9;
           var cards = [
-            { num: fmt(s.daysLived), what: "days old today", how: "Every one of them already counted in your calendar.", desc: "The exact number of whole calendar days from your birth date to today, counted day by day — never rounded to whole years. Every other number on this page starts from this count. It is a useful scale check, too: 10,000 days is only about 27 years and 4 months of life." },
-            { num: fmt(s.weeksLived), what: "weeks lived", how: "One gold dot for each week on your Life Calendar.", desc: "Your days lived divided by 7, rounded down — one week for each gold dot on your Life Calendar above. A year holds 52 of them, which is why an 80-year life comes to about 4,160 dots. This is the unit the whole picture is drawn in." },
+            { num: s.yearsLived.toFixed(1), what: "years lived", how: "Counted from your birth date — about 365.25 days in a year, leap years included.", desc: "Your exact days lived divided by 365.25 — the average length of a year once leap years are included — so this is your precise age, not just your last birthday. The decimal matters because a year is long: 0.1 of a year is about five weeks of living. Counted this way, 10,000 days comes to about 27.4 years." },
             { num: fmt(s.monthsLived), what: "months lived", how: "Counted from your birth date — about 30.44 days per month.", desc: "Your days lived divided by 30.44 — the average length of a month in a 365.25-day year. Months feel slow when you are young and fast later on, but they tick by at exactly 12 a year. Counted this way, 500 months is about 41 years and 8 months." },
+            { num: fmt(s.weeksLived), what: "weeks lived", how: "One gold dot for each week on your Life Calendar.", desc: "Your days lived divided by 7, rounded down — one week for each gold dot on your Life Calendar above. A year holds 52 of them, which is why an 80-year life comes to about 4,160 dots. This is the unit the whole picture is drawn in." },
+            { num: fmt(s.daysLived), what: "days old today", how: "Every one of them already counted in your calendar.", desc: "The exact number of whole calendar days from your birth date to today, counted day by day — never rounded to whole years. Every other number on this page starts from this count. It is a useful scale check, too: 10,000 days is only about 27 years and 4 months of life." },
             { num: fmt(s.hoursLived), what: "hours lived", how: "24 hours for every day since you were born.", desc: "Your days lived multiplied by 24 — every hour since you were born, awake and asleep. Hours are the unit most of a day is actually planned in, from work to rest. As a milestone, your first 100,000 hours arrive at about 11 years and 5 months old." },
             { num: fmt(s.minutesLived), what: "minutes lived", how: "1,440 minutes in every one of your days.", desc: "Your days lived multiplied by 1,440 — the number of minutes in a single day. Minutes are small enough to waste without noticing and big enough to add up to everything. One million of them pass in a little under two years." },
             { num: fmt(s.secondsLived), what: "seconds lived", how: "86,400 seconds a day — your billionth is in the milestones below.", desc: "Your days lived multiplied by 86,400 — the exact number of seconds in a day. Seconds feel endless one at a time, yet a whole billion of them takes about 31 years and 8 months to collect. Your 1-billionth second is one of the milestone dates below." },

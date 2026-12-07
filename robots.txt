@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jt648252-bot.github.io/lifinityhub/sitemap.xml

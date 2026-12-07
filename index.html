@@ -247,7 +247,7 @@
       @keyframes modal-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
       .modal-num { font-family: "Marcellus", Georgia, serif; font-size: clamp(1.7rem, 7vw, 2.5rem); line-height: 1.12; color: var(--gold); }
       .modal-what { font-weight: 600; font-size: 1.08rem; margin-top: 8px; }
-      .modal-desc { color: var(--ink-soft); font-size: 0.98rem; margin: 10px 0 0; }
+      .modal-desc { color: var(--ink-soft); font-size: 0.98rem; margin: 10px 0 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-justify: inter-word; overflow-wrap: break-word; }
       .modal-close {
         position: absolute; top: 8px; right: 8px;
         width: 40px; height: 40px; min-height: 40px;
@@ -304,7 +304,8 @@
 
       /* ---------- Editorial content (About / How / FAQ / policies) ---------- */
       .prose { max-width: 720px; margin: 0 auto; }
-      .prose p { margin: 0 0 14px; color: var(--ink-soft); }
+      .prose p { margin: 0 0 14px; color: var(--ink-soft); text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-justify: inter-word; overflow-wrap: break-word; }
+      .prose li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-justify: inter-word; overflow-wrap: break-word; }
       .prose p strong { color: var(--ink); font-weight: 600; }
       .prose h3 { font-size: 1.05rem; font-weight: 600; margin: 26px 0 6px; }
       .prose ul { margin: 0 0 14px; padding-left: 20px; color: var(--ink-soft); }
@@ -326,11 +327,11 @@
         padding: 6px 20px; margin-bottom: 12px; box-shadow: var(--shadow);
       }
       .faq summary { cursor: pointer; font-weight: 600; font-size: 1rem; padding: 10px 0; }
-      .faq details p { margin: 0 0 14px; color: var(--ink-soft); }
+      .faq details p { margin: 0 0 14px; color: var(--ink-soft); text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-justify: inter-word; overflow-wrap: break-word; }
 
       .policy { max-width: 720px; margin: 0 auto; text-align: left; }
       .policy h3 { font-size: 1.02rem; font-weight: 600; margin: 22px 0 4px; }
-      .policy p, .policy li { color: var(--ink-soft); }
+      .policy p, .policy li { color: var(--ink-soft); text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-justify: inter-word; overflow-wrap: break-word; }
       .policy p { margin: 0 0 12px; }
       .policy ul { margin: 0 0 12px; padding-left: 20px; }
       .policy li { margin-bottom: 5px; }

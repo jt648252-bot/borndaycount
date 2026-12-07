@@ -7,13 +7,16 @@
     <link rel="icon" href="data:," />
     <title>LifinityHub — Life Calendar Calculator: Your Life in Weeks & Days</title>
     <meta name="description" content="LifinityHub is a free life calendar calculator: enter your date of birth to see your life in weeks — about 4,000 dots on one chart — how many days old you are, your life in numbers, and milestones like your 10,000th day and 1-billionth second, plus a free poster. Everything is calculated in your browser; your birth date never leaves your device." />
-    <meta name="keywords" content="life calendar calculator, life in weeks calculator, how many days old am I, days alive calculator, life in numbers, weeks of life chart, 4000 weeks, memento mori calendar, 10000th day calculator, life poster, LifinityHub" />
+    <meta name="keywords" content="life calendar calculator, life in weeks calculator, how many days old am I, days alive calculator, life in numbers, weeks of life chart, 4000 weeks, memento mori calendar, 10000th day calculator, life poster, how old am I in days, weeks lived calculator, age in days calculator, days since born calculator, LifinityHub" />
     <meta name="author" content="LifinityHub" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0d0c0a" />
     <link rel="canonical" href="https://jt648252-bot.github.io/lifinityhub/" />
+    <link rel="alternate" hreflang="en" href="https://jt648252-bot.github.io/lifinityhub/" />
+    <link rel="alternate" hreflang="x-default" href="https://jt648252-bot.github.io/lifinityhub/" />
     <!-- Social sharing -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://jt648252-bot.github.io/lifinityhub/" />
     <meta property="og:site_name" content="LifinityHub" />
     <meta property="og:title" content="LifinityHub — Life Calendar Calculator: Your Life in Weeks & Days" />
@@ -40,6 +43,13 @@
       "url": "https://jt648252-bot.github.io/lifinityhub/",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "areaServed": [
+        { "@type": "Country", "name": "United States" },
+        { "@type": "Country", "name": "United Kingdom" },
+        { "@type": "Country", "name": "Canada" },
+        { "@type": "Country", "name": "Australia" }
+      ],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "description": "LifinityHub is a free life calendar calculator that turns a date of birth into a weeks-of-life chart of about 4,000 dots — one per week of life — with days-old counts, life-in-numbers statistics, milestone dates and a downloadable poster, all calculated in the browser."
     }
@@ -49,7 +59,7 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "How many weeks are in a lifetime?", "acceptedAnswer": { "@type": "Answer", "text": "A 68-year life holds about 3,536 weeks — 52 weeks for each year. 68 years is the default here because it is Pakistan's average life expectancy at birth: 67.8 years (World Bank, 2024), rounded to the nearest year. An 80-year life holds about 4,160 weeks, a 70-year life about 3,640, and a 100-year life about 5,200. LifinityHub lets you draw the picture at 68, 70, 80, 90 or 100 years." } },
+        { "@type": "Question", "name": "How many weeks are in a lifetime?", "acceptedAnswer": { "@type": "Answer", "text": "A 74-year life holds about 3,848 weeks — 52 weeks for each year. 74 years is the default here because it is the global average life expectancy at birth: 73.5 years (World Bank, 2024), rounded to the nearest year. An 80-year life holds about 4,160 weeks, a 70-year life about 3,640, and a 100-year life about 5,200. LifinityHub lets you draw the picture at 74, 70, 80, 90 or 100 years." } },
         { "@type": "Question", "name": "Is my date of birth stored or sent anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation happens in your own browser, on your own device. Your date of birth is never sent to a server, saved in a database, or shared with anyone — closing the page erases it completely." } },
         { "@type": "Question", "name": "What is my 10,000th day?", "acceptedAnswer": { "@type": "Answer", "text": "It is the day you turn 10,000 days old, and it falls shortly after your 27th birthday. Most people have never heard of it, which makes it a genuinely surprising date to celebrate. LifinityHub works out the exact date and counts down to it." } },
         { "@type": "Question", "name": "When is my 1-billionth second?", "acceptedAnswer": { "@type": "Answer", "text": "One billion seconds after the moment you were born — roughly 31 years and 8 months later. LifinityHub calculates the exact date from your date of birth." } },
@@ -432,13 +442,13 @@
             <div>
               <label for="lifespan">Lifespan to show</label>
               <select id="lifespan" name="lifespan">
-                <option value="68" selected>68 years — Pakistan average (67.8)</option>
+                <option value="74" selected>74 years — Global average (73.5)</option>
                 <option value="70">70 years</option>
                 <option value="80">80 years</option>
                 <option value="90">90 years</option>
                 <option value="100">100 years</option>
               </select>
-              <p class="field-note">Defaults to Pakistan's average life expectancy — 67.8 years (World Bank, 2024), rounded to 68.</p>
+              <p class="field-note">Defaults to the global average life expectancy — 73.5 years (World Bank, 2024), rounded to 74.</p>
             </div>
           </div>
           <button class="reveal-btn" type="submit">Reveal my life in weeks</button>
@@ -532,9 +542,9 @@
           <p>What this site is, and why a life looks different when you can see all of it at once.</p>
         </div>
         <div class="prose">
-          <p>A human life, even a long one, holds a surprisingly countable number of weeks. Live to 80 and you will have had about <strong>4,160 weeks</strong> — the idea behind the widely quoted figure of roughly 4,000 weeks, popularised by Oliver Burkeman's book <em>Four Thousand Weeks</em>. LifinityHub draws those weeks as dots: one dot per week, one row per year, your whole life on a single screen.</p>
+          <p>A human life, even a long one, holds a surprisingly countable number of weeks. Live to 80 and you will have had about <strong>4,160 weeks</strong> — the idea behind the widely quoted figure of roughly 4,000 weeks, popularized by Oliver Burkeman's book <em>Four Thousand Weeks</em>. LifinityHub draws those weeks as dots: one dot per week, one row per year, your whole life on a single screen.</p>
           <p>The weeks behind you are filled in gold. The weeks ahead are empty — not as a warning, but as an inventory. Most people who see their calendar for the first time say the same thing: the gold part is bigger than they expected, and the empty part is smaller. Both halves tend to change how the next week gets spent.</p>
-          <p>Alongside the calendar, LifinityHub counts your life in other units — days, weeks, months, hours, minutes and seconds, heartbeats, breaths, eye blinks, sunrises, full moons, seasons, meals, steps, dreams and kilometres travelled around the Sun and through the Milky Way — and works out the milestone dates most people never hear about, like your <strong>10,000th day</strong> and your <strong>1-billionth second</strong>. Everything is calculated in your browser from the date of birth you type in. Nothing is uploaded, stored or shared.</p>
+          <p>Alongside the calendar, LifinityHub counts your life in other units — days, weeks, months, hours, minutes and seconds, heartbeats, breaths, eye blinks, sunrises, full moons, seasons, meals, steps, dreams and kilometers traveled around the Sun and through the Milky Way — and works out the milestone dates most people never hear about, like your <strong>10,000th day</strong> and your <strong>1-billionth second</strong>. Everything is calculated in your browser from the date of birth you type in. Nothing is uploaded, stored or shared.</p>
         </div>
         <div class="page-foot-nav"><p>Continue exploring</p><div class="explore-links"><a href="#/how" data-page-link="how">How it works</a><a href="#/faq" data-page-link="faq">FAQ</a><a href="#/" data-home-link>Back to calculator</a></div></div>
       </article>
@@ -564,8 +574,8 @@
         </div>
         <div class="prose" style="margin-top: 30px;">
           <h3>How the numbers are calculated</h3>
-          <p>The picture is drawn against the lifespan you pick in the form. It defaults to <strong>68 years — Pakistan's average life expectancy at birth, 67.8 years (World Bank, 2024)</strong>, rounded to the nearest year; you can also draw it at 70, 80, 90 or 100 years. The choice only changes the size of the picture — your days lived and every other count stay exactly the same.</p>
-          <p>Your calendar, day counts and milestone dates are <strong>exact</strong></p> — day-exact date arithmetic from the date of birth you enter to today — every distance below is built from your exact days lived (days × 86,400 = your seconds lived), never from a rounded age in years. Some numbers below are exact counts from that arithmetic. Others are honest estimates built from published averages, and they are labelled “Estimate” on every card where they appear. Your own numbers will differ a little — everyone's body and daily life are different.</p>
+          <p>The picture is drawn against the lifespan you pick in the form. It defaults to <strong>74 years — the global average life expectancy at birth, 73.5 years (World Bank, 2024)</strong>, rounded to the nearest year; you can also draw it at 70, 80, 90 or 100 years. The choice only changes the size of the picture — your days lived and every other count stay exactly the same.</p>
+          <p>Your calendar, day counts and milestone dates are <strong>exact</strong></p> — day-exact date arithmetic from the date of birth you enter to today — every distance below is built from your exact days lived (days × 86,400 = your seconds lived), never from a rounded age in years. Some numbers below are exact counts from that arithmetic. Others are honest estimates built from published averages, and they are labeled “Estimate” on every card where they appear. Your own numbers will differ a little — everyone's body and daily life are different.</p>
           <h3>Exact counts</h3>
           <ul>
             <li><strong>Days old:</strong> the exact number of whole calendar days from the date of birth you entered to today — counted day by day, never rounded to whole years. Every time and distance figure below starts from this exact day count.</li>
@@ -576,9 +586,9 @@
             <li><strong>Sunrises seen:</strong> one per day lived.</li>
             <li><strong>Full moons seen:</strong> days lived ÷ 29.53 — the average time between full moons.</li>
             <li><strong>Seasons passed:</strong> days lived ÷ 91.3125 (one quarter of a 365.25-day year).</li>
-            <li><strong>Travelled around the Sun:</strong> your exact seconds lived (days lived × 86,400, counted from your entered birth date) × 29.78 km — Earth's average orbital speed.</li>
-            <li><strong>Travelled through the Galaxy:</strong> your exact seconds lived (days lived × 86,400, counted from your entered birth date) × 220 km — the Sun's average speed as it orbits the centre of the Milky Way, carrying Earth and the whole solar system with it. That is about 19 million km every day. Worked example: a birth date of 15 December 1984 is exactly 15,326 days before 1 December 2026, which is 1,324,166,400 seconds — about 291.3 billion km through the Galaxy.</li>
-            <li><strong>Light from your first day:</strong> days lived ÷ 365.25 — your age in years. Light travels exactly one light-year in one year, so the light that left Earth on the day you were born has been travelling ever since and is now that many light-years away.</li>
+            <li><strong>Traveled around the Sun:</strong> your exact seconds lived (days lived × 86,400, counted from your entered birth date) × 29.78 km — Earth's average orbital speed.</li>
+            <li><strong>Traveled through the Galaxy:</strong> your exact seconds lived (days lived × 86,400, counted from your entered birth date) × 220 km — the Sun's average speed as it orbits the center of the Milky Way, carrying Earth and the whole solar system with it. That is about 19 million km every day. Worked example: a birth date of December 15, 1984 is exactly 15,326 days before December 1, 2026, which is 1,324,166,400 seconds — about 291.3 billion km through the Galaxy.</li>
+            <li><strong>Light from your first day:</strong> days lived ÷ 365.25 — your age in years. Light travels exactly one light-year in one year, so the light that left Earth on the day you were born has been traveling ever since and is now that many light-years away.</li>
           </ul>
           <h3>Estimates — the assumptions behind them</h3>
           <ul>
@@ -604,7 +614,7 @@
         <div class="faq">
           <details>
             <summary>How many weeks are in a lifetime?</summary>
-            <p>A 68-year life holds about 3,536 weeks — 52 weeks for each year. 68 years is the default here because it is Pakistan's average life expectancy at birth: 67.8 years (World Bank, 2024), rounded to the nearest year. An 80-year life holds about 4,160 weeks, a 70-year life about 3,640, and a 100-year life about 5,200. LifinityHub lets you draw the picture at 68, 70, 80, 90 or 100 years.</p>
+            <p>A 74-year life holds about 3,848 weeks — 52 weeks for each year. 74 years is the default here because it is the global average life expectancy at birth: 73.5 years (World Bank, 2024), rounded to the nearest year. An 80-year life holds about 4,160 weeks, a 70-year life about 3,640, and a 100-year life about 5,200. LifinityHub lets you draw the picture at 74, 70, 80, 90 or 100 years.</p>
           </details>
           <details>
             <summary>Is my date of birth stored or sent anywhere?</summary>
@@ -634,7 +644,7 @@
         <a class="back-link" href="#/" data-home-link>← Back to your Life Calendar</a>
         <div class="page-head">
           <h2>Privacy Policy</h2>
-          <p class="updated">Last updated: 22 November 2026</p>
+          <p class="updated">Last updated: November 22, 2026</p>
         </div>
         <div class="policy">
           <p>This policy explains what information LifinityHub handles when you use this page, and the choices you have. The short version: <strong>the date of birth you enter never leaves your device</strong>, and LifinityHub keeps no database of visitors.</p>
@@ -645,7 +655,7 @@
           <ul>
             <li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website and other websites.</li>
             <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and other sites on the Internet.</li>
-            <li>You may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener" target="_blank">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="noopener" target="_blank">aboutads.info/choices</a>.</li>
+            <li>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener" target="_blank">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="noopener" target="_blank">aboutads.info/choices</a>.</li>
             <li>Google's advertising practices are described in <a href="https://policies.google.com/technologies/ads" rel="noopener" target="_blank">Google's advertising policy</a> and <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Privacy Policy</a>.</li>
           </ul>
           <p>Your cookie choice on this page is kept only for the current visit. If you decline, the consent banner simply closes for this session; advertising cookies, where used, can also be blocked or deleted at any time through your browser settings.</p>
@@ -669,7 +679,7 @@
         </div>
         <div class="policy">
           <p>By using LifinityHub you agree to these simple terms. LifinityHub is provided free of charge, for personal, non-commercial enjoyment — you are welcome to share your poster and screenshots wherever you like.</p>
-          <p>The life calendar, day counts and milestone dates are calculated exactly from the date entered. Statistics such as heartbeats, breaths, time asleep and distance travelled are estimates based on published averages and are provided for reflection and entertainment; they are not medical, scientific or financial advice, and the lifespan shown is a drawing choice, not a prediction about any individual life.</p>
+          <p>The life calendar, day counts and milestone dates are calculated exactly from the date entered. Statistics such as heartbeats, breaths, time asleep and distance traveled are estimates based on published averages and are provided for reflection and entertainment; they are not medical, scientific or financial advice, and the lifespan shown is a drawing choice, not a prediction about any individual life.</p>
           <p>The page is provided "as is", without warranties of any kind. We may update the page, its calculations or these terms at any time; continued use after a change means you accept the updated terms.</p>
         </div>
         <div class="page-foot-nav"><p>Continue exploring</p><div class="explore-links"><a href="#/privacy" data-page-link="privacy">Privacy Policy</a><a href="#/contact" data-page-link="contact">Contact</a><a href="#/" data-home-link>Back to calculator</a></div></div>
@@ -725,7 +735,7 @@
     </div>
 
     <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
-      <p><strong>A quick word on cookies.</strong> LifinityHub itself stores nothing — your date of birth never leaves this device. If you accept, advertising partners such as Google may use cookies to personalise ads, as described in our <a href="#/privacy" data-page-link="privacy">Privacy Policy</a>. Your choice lasts for this visit only.</p>
+      <p><strong>A quick word on cookies.</strong> LifinityHub itself stores nothing — your date of birth never leaves this device. If you accept, advertising partners such as Google may use cookies to personalize ads, as described in our <a href="#/privacy" data-page-link="privacy">Privacy Policy</a>. Your choice lasts for this visit only.</p>
       <div class="cookie-actions">
         <button class="cookie-accept" id="cookieAccept" type="button">Accept</button>
         <button class="cookie-decline" id="cookieDecline" type="button">Decline</button>
@@ -757,7 +767,7 @@
 
         function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
         function fmtDate(d) {
-          return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+          return d.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
         }
         function relDays(target, now) {
           var diff = exactDaysBetween(now, target);
@@ -902,10 +912,10 @@
             { num: fmt(s.blinks), what: "eye blinks", how: "Estimate — about 14,400 a day, based on 15 blinks a minute while awake.", desc: "An estimate: about 15 blinks a minute across 16 waking hours — roughly 14,400 blinks a day. Each blink lasts only a fraction of a second, yet together they close your eyes for a noticeable slice of every day. It is your body's way of keeping the windows clean." },
             { num: fmt(s.sunrises), what: "sunrises seen", how: "One for every morning since the day you arrived.", desc: "One sunrise for every day you have lived — a fresh morning for each day since you arrived, whether you were awake to see it or not. Counted this way, 10,000 sunrises take about 27 years and 4 months to collect. Every one of them was a restart." },
             { num: fmt(s.moons), what: "full moons seen", how: "One every 29.5 days since you arrived.", desc: "Your days lived divided by 29.5 — the average time between one full moon and the next. That rhythm gives you roughly 12 or 13 full moons in a year, every year of your life. The same moon has kept every one of those appointments with you." },
-            { num: fmt(s.seasons), what: "seasons passed", how: "Four seasons a year — spring, summer, autumn and winter.", desc: "Your days lived divided by about 91.3 days — one quarter of a year for each season that has passed. They return in the same order every year: spring, summer, autumn, winter. So this count is also the number of times your favourite season has come back around." },
-            { num: sunBillions.toFixed(1) + " billion km", what: "travelled around the Sun", how: "Riding Earth at 29.78 km every second.", desc: "Your exact seconds lived multiplied by 29.78 km — Earth's average speed as it carries you around the Sun. That is about 2.6 million km every single day, without you feeling a thing. Each full loop is one of your years, and you have been riding along for all of them." },
-            { num: galaxyBillions.toFixed(1) + " billion km", what: "travelled through the Galaxy", how: "The Sun carries us around the Milky Way at about 220 km a second.", desc: "Your exact seconds lived multiplied by 220 km — the Sun's speed around the centre of the Milky Way, carrying Earth and the whole solar system with it. That adds up to about 19 million km a day. You have never sat still in space for a single second of your life." },
-            { num: s.lightYears.toFixed(1), what: "light-years away — the light of your first day", how: "Light from the day you were born has been travelling ever since — it is now this far from Earth.", desc: "This number is simply your age in years. Light travels exactly one light-year in one year, so the light that left Earth on the day you were born has been travelling ever since and is now this far away. It is the farthest anything from your first day has ever reached." },
+            { num: fmt(s.seasons), what: "seasons passed", how: "Four seasons a year — spring, summer, autumn and winter.", desc: "Your days lived divided by about 91.3 days — one quarter of a year for each season that has passed. They return in the same order every year: spring, summer, autumn, winter. So this count is also the number of times your favorite season has come back around." },
+            { num: sunBillions.toFixed(1) + " billion km", what: "traveled around the Sun", how: "Riding Earth at 29.78 km every second.", desc: "Your exact seconds lived multiplied by 29.78 km — Earth's average speed as it carries you around the Sun. That is about 2.6 million km every single day, without you feeling a thing. Each full loop is one of your years, and you have been riding along for all of them." },
+            { num: galaxyBillions.toFixed(1) + " billion km", what: "traveled through the Galaxy", how: "The Sun carries us around the Milky Way at about 220 km a second.", desc: "Your exact seconds lived multiplied by 220 km — the Sun's speed around the center of the Milky Way, carrying Earth and the whole solar system with it. That adds up to about 19 million km a day. You have never sat still in space for a single second of your life." },
+            { num: s.lightYears.toFixed(1), what: "light-years away — the light of your first day", how: "Light from the day you were born has been traveling ever since — it is now this far from Earth.", desc: "This number is simply your age in years. Light travels exactly one light-year in one year, so the light that left Earth on the day you were born has been traveling ever since and is now this far away. It is the farthest anything from your first day has ever reached." },
             { num: fmt(s.meals), what: "meals eaten", how: "Estimate — at 3 meals a day since birth.", desc: "An estimate: 3 meals a day for every day since you were born — about 1,095 meals in a single year. Your real count shifts with appetite, fasting, feasts and everything in between. Still, it is a tasty way to see how much living you have already done." },
             { num: fmt(s.steps), what: "steps walked", how: "Estimate — at an average of 7,500 steps a day. Your real total will vary a lot.", desc: "An estimate: an average of 7,500 steps a day, every day since you were born. This is the roughest number on the page — childhood, work, health and habits change it hugely. A desk worker and a postman can differ by millions of steps over a lifetime." },
             { num: fmt(s.dreams), what: "dreams dreamed", how: "Estimate — about 5 dreams a night during REM sleep.", desc: "An estimate: about 5 dreams a night during REM sleep, for every night you have lived — roughly 1,825 dreams a year. Most are forgotten within minutes of waking, which is why the total surprises people. Your sleeping mind has been busy every single night." },
@@ -1099,34 +1109,44 @@
           ctx.font = "300 25px Outfit, sans-serif";
           ctx.fillText(fmt(s.weeksLeft) + " weeks still unwritten", W / 2, 320);
 
-          // Summary stats — the same values the page computes, in a
-          // clean 2-column grid. Fixed geometry guarantees the grid
-          // always ends well above the closing lines (see check below).
+          // All 21 stat cards from the page, in the same order the page
+          // shows them, with the same values — years lived first, years
+          // spent asleep last. Fixed geometry guarantees the grid always
+          // ends well above the closing lines (see check below).
           var sunB = (s.sunKm / 1e9).toFixed(1);
           var galB = (s.galaxyKm / 1e9).toFixed(1);
           var stats = [
-            { num: fmt(s.daysLived), label: "DAYS LIVED" },
+            { num: s.yearsLived.toFixed(1), label: "YEARS LIVED" },
+            { num: fmt(s.monthsLived), label: "MONTHS LIVED" },
             { num: fmt(s.weeksLived), label: "WEEKS LIVED" },
+            { num: fmt(s.daysLived), label: "DAYS OLD" },
             { num: fmt(s.hoursLived), label: "HOURS LIVED" },
+            { num: fmt(s.minutesLived), label: "MINUTES LIVED" },
             { num: fmt(s.secondsLived), label: "SECONDS LIVED" },
             { num: fmt(s.heartbeats), label: "HEARTBEATS SO FAR" },
             { num: fmt(s.breaths), label: "BREATHS TAKEN" },
-            { num: fmt(s.moons), label: "FULL MOONS SEEN" },
+            { num: fmt(s.blinks), label: "EYE BLINKS" },
             { num: fmt(s.sunrises), label: "SUNRISES SEEN" },
-            { num: s.sleepYears.toFixed(1) + " years", label: "SPENT ASLEEP" },
+            { num: fmt(s.moons), label: "FULL MOONS SEEN" },
+            { num: fmt(s.seasons), label: "SEASONS PASSED" },
+            { num: sunB + " billion km", label: "TRAVELED AROUND THE SUN" },
+            { num: galB + " billion km", label: "TRAVELED THROUGH THE GALAXY" },
+            { num: s.lightYears.toFixed(1) + " light-years", label: "LIGHT OF YOUR FIRST DAY" },
+            { num: fmt(s.meals), label: "MEALS EATEN" },
+            { num: fmt(s.steps), label: "STEPS WALKED" },
             { num: fmt(s.dreams), label: "DREAMS DREAMED" },
-            { num: sunB + " billion km", label: "AROUND THE SUN" },
-            { num: galB + " billion km", label: "THROUGH THE GALAXY" }
+            { num: s.dreamYears.toFixed(1) + " years", label: "SPENT DREAMING" },
+            { num: s.sleepYears.toFixed(1) + " years", label: "SPENT ASLEEP" }
           ];
-          // Full-width final row for the light-years figure.
-          var lightStat = { num: s.lightYears.toFixed(1) + " light-years", label: "THE LIGHT OF YOUR FIRST DAY HAS TRAVELLED" };
 
-          var gridLeft = 64, gridTop = 356, gridW = W - gridLeft * 2;
-          var colGap = 20, rowGap = 14, colsN = 2;
-          var cellW = (gridW - colGap) / colsN; // 466
-          var cellH = 106;
-          var rowsN = Math.ceil(stats.length / colsN); // 6
-          var gridBottom = gridTop + rowsN * cellH + (rowsN - 1) * rowGap; // 356+636+70=1062
+          // 3 columns × 7 rows of smaller boxes, so all 21 stats fit the
+          // fixed 1080×1350 canvas with nothing clipped or overlapping.
+          var gridLeft = 48, gridTop = 344, gridW = W - gridLeft * 2; // 984
+          var colGap = 14, rowGap = 10, colsN = 3;
+          var cellW = (gridW - colGap * (colsN - 1)) / colsN; // about 318.7
+          var cellH = 112;
+          var rowsN = Math.ceil(stats.length / colsN); // 7
+          var gridBottom = gridTop + rowsN * cellH + (rowsN - 1) * rowGap; // 344+784+60=1188
 
           for (var i = 0; i < stats.length; i++) {
             var r = Math.floor(i / colsN), c = i % colsN;
@@ -1136,27 +1156,14 @@
             ctx.fillStyle = cardFill; ctx.fill();
             ctx.strokeStyle = cardLine; ctx.lineWidth = 1; ctx.stroke();
             ctx.fillStyle = gold;
-            fitFont(stats[i].num, cellW - 28, 40, "Marcellus, Georgia, serif", "");
-            ctx.fillText(stats[i].num, cx + cellW / 2, cy + 52);
+            fitFont(stats[i].num, cellW - 24, 34, "Marcellus, Georgia, serif", "");
+            ctx.fillText(stats[i].num, cx + cellW / 2, cy + 50);
             ctx.fillStyle = soft;
-            fitFont(stats[i].label, cellW - 28, 19, "Outfit, sans-serif", "600");
+            fitFont(stats[i].label, cellW - 24, 17, "Outfit, sans-serif", "600");
             ctx.fillText(stats[i].label, cx + cellW / 2, cy + 84);
           }
-
-          // Light-years row — full width, directly under the grid.
-          var lyY = gridBottom + 14; // 1076
-          var lyH = 92;
-          roundRectPath(gridLeft, lyY, gridW, lyH, 14);
-          ctx.fillStyle = cardFill; ctx.fill();
-          ctx.strokeStyle = cardLine; ctx.lineWidth = 1; ctx.stroke();
-          ctx.fillStyle = gold;
-          fitFont(lightStat.num, gridW - 40, 40, "Marcellus, Georgia, serif", "");
-          ctx.fillText(lightStat.num, W / 2, lyY + 44);
-          ctx.fillStyle = soft;
-          fitFont(lightStat.label, gridW - 40, 19, "Outfit, sans-serif", "600");
-          ctx.fillText(lightStat.label, W / 2, lyY + 72);
-          // Layout check: lyY + lyH = 1168, closing line baseline is
-          // H-102 = 1248 — 80px clear, nothing overlaps or clips.
+          // Layout check: gridBottom = 1188, closing line baseline is
+          // H-102 = 1248 — 60px clear, nothing overlaps or clips.
 
           ctx.fillStyle = gold;
           ctx.font = "36px Marcellus, Georgia, serif";

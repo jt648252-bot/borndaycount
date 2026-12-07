@@ -49,7 +49,7 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "How many weeks are in a lifetime?", "acceptedAnswer": { "@type": "Answer", "text": "An 80-year life holds about 4,160 weeks — 52 weeks for each year. A 70-year life holds about 3,640, and a 100-year life about 5,200. LifinityHub lets you draw the picture at 70, 80, 90 or 100 years." } },
+        { "@type": "Question", "name": "How many weeks are in a lifetime?", "acceptedAnswer": { "@type": "Answer", "text": "A 68-year life holds about 3,536 weeks — 52 weeks for each year. 68 years is the default here because it is Pakistan's average life expectancy at birth: 67.8 years (World Bank, 2024), rounded to the nearest year. An 80-year life holds about 4,160 weeks, a 70-year life about 3,640, and a 100-year life about 5,200. LifinityHub lets you draw the picture at 68, 70, 80, 90 or 100 years." } },
         { "@type": "Question", "name": "Is my date of birth stored or sent anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation happens in your own browser, on your own device. Your date of birth is never sent to a server, saved in a database, or shared with anyone — closing the page erases it completely." } },
         { "@type": "Question", "name": "What is my 10,000th day?", "acceptedAnswer": { "@type": "Answer", "text": "It is the day you turn 10,000 days old, and it falls shortly after your 27th birthday. Most people have never heard of it, which makes it a genuinely surprising date to celebrate. LifinityHub works out the exact date and counts down to it." } },
         { "@type": "Question", "name": "When is my 1-billionth second?", "acceptedAnswer": { "@type": "Answer", "text": "One billion seconds after the moment you were born — roughly 31 years and 8 months later. LifinityHub calculates the exact date from your date of birth." } },
@@ -150,6 +150,7 @@
         min-height: 48px;
       }
       .entry input:focus, .entry select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+      .entry .field-note { font-size: 0.8rem; color: var(--ink-soft); margin: 6px 0 0; line-height: 1.45; }
       .reveal-btn {
         margin-top: 20px;
         width: 100%;
@@ -431,11 +432,13 @@
             <div>
               <label for="lifespan">Lifespan to show</label>
               <select id="lifespan" name="lifespan">
+                <option value="68" selected>68 years — Pakistan average (67.8)</option>
                 <option value="70">70 years</option>
-                <option value="80" selected>80 years</option>
+                <option value="80">80 years</option>
                 <option value="90">90 years</option>
                 <option value="100">100 years</option>
               </select>
+              <p class="field-note">Defaults to Pakistan's average life expectancy — 67.8 years (World Bank, 2024), rounded to 68.</p>
             </div>
           </div>
           <button class="reveal-btn" type="submit">Reveal my life in weeks</button>
@@ -561,7 +564,8 @@
         </div>
         <div class="prose" style="margin-top: 30px;">
           <h3>How the numbers are calculated</h3>
-          <p>Your calendar, day counts and milestone dates are <strong>exact</strong> — day-exact date arithmetic from the date of birth you enter to today — every distance below is built from your exact days lived (days × 86,400 = your seconds lived), never from a rounded age in years. Some numbers below are exact counts from that arithmetic. Others are honest estimates built from published averages, and they are labelled “Estimate” on every card where they appear. Your own numbers will differ a little — everyone's body and daily life are different.</p>
+          <p>The picture is drawn against the lifespan you pick in the form. It defaults to <strong>68 years — Pakistan's average life expectancy at birth, 67.8 years (World Bank, 2024)</strong>, rounded to the nearest year; you can also draw it at 70, 80, 90 or 100 years. The choice only changes the size of the picture — your days lived and every other count stay exactly the same.</p>
+          <p>Your calendar, day counts and milestone dates are <strong>exact</strong></p> — day-exact date arithmetic from the date of birth you enter to today — every distance below is built from your exact days lived (days × 86,400 = your seconds lived), never from a rounded age in years. Some numbers below are exact counts from that arithmetic. Others are honest estimates built from published averages, and they are labelled “Estimate” on every card where they appear. Your own numbers will differ a little — everyone's body and daily life are different.</p>
           <h3>Exact counts</h3>
           <ul>
             <li><strong>Days old:</strong> the exact number of whole calendar days from the date of birth you entered to today — counted day by day, never rounded to whole years. Every time and distance figure below starts from this exact day count.</li>
@@ -600,7 +604,7 @@
         <div class="faq">
           <details>
             <summary>How many weeks are in a lifetime?</summary>
-            <p>An 80-year life holds about 4,160 weeks — 52 weeks for each year. A 70-year life holds about 3,640, and a 100-year life about 5,200. LifinityHub lets you draw the picture at 70, 80, 90 or 100 years.</p>
+            <p>A 68-year life holds about 3,536 weeks — 52 weeks for each year. 68 years is the default here because it is Pakistan's average life expectancy at birth: 67.8 years (World Bank, 2024), rounded to the nearest year. An 80-year life holds about 4,160 weeks, a 70-year life about 3,640, and a 100-year life about 5,200. LifinityHub lets you draw the picture at 68, 70, 80, 90 or 100 years.</p>
           </details>
           <details>
             <summary>Is my date of birth stored or sent anywhere?</summary>
@@ -1177,7 +1181,7 @@
               "<span class='gold'>" + fmt(s.weeksLeft) + " weeks</span> are still unwritten.";
           }
           document.getElementById("pctLabel").textContent =
-            s.pct.toFixed(1) + "% of an " + s.lifespan + "-year life lived · " + fmt(s.totalWeeks) + " dots in total";
+            s.pct.toFixed(1) + "% of " + (s.lifespan === 80 ? "an" : "a") + " " + s.lifespan + "-year life lived · " + fmt(s.totalWeeks) + " dots in total";
           document.getElementById("calendarSub").innerHTML =
             "<strong>" + fmt(Math.min(s.weeksLived, s.totalWeeks)) + "</strong> gold dots behind you, " +
             "<strong>" + fmt(s.weeksLeft) + "</strong> still to fill. The ringed dot is this week — the only one you can actually spend.";

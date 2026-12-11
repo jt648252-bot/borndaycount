@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<title>Date Difference Calculator — Days Between Dates | BornDayCount</title>
+<meta name="description" content="Calculate the exact time between two dates in years, months, days, weeks, hours and minutes. Free, private and instant in your browser."/>
+<meta name="author" content="BornDayCount"/>
+<meta name="robots" content="index, follow"/>
+<meta name="theme-color" content="#2563eb"/>
+<link rel="canonical" href="https://jt648252-bot.github.io/borndaycount/date-difference/"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='10' width='56' height='50' rx='10' fill='%232563eb'/%3E%3Crect x='4' y='10' width='56' height='14' rx='10' fill='%237c3aed'/%3E%3Ccircle cx='20' cy='38' r='5' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='38' r='5' fill='white'/%3E%3Ccircle cx='44' cy='38' r='5' fill='white' opacity='.7'/%3E%3Ccircle cx='26' cy='50' r='5' fill='white' opacity='.7'/%3E%3Ccircle cx='38' cy='50' r='5' fill='%23f59e0b'/%3E%3C/svg%3E"/>
+<link rel="apple-touch-icon" href="../og-image.svg"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:url" content="https://jt648252-bot.github.io/borndaycount/date-difference/"/>
+<meta property="og:site_name" content="BornDayCount"/>
+<meta property="og:title" content="Date Difference Calculator — Days Between Dates | BornDayCount"/>
+<meta property="og:description" content="Calculate the exact time between two dates in years, months, days, weeks, hours and minutes. Free, private and instant in your browser."/>
+<meta property="og:image" content="https://jt648252-bot.github.io/borndaycount/og-image.svg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="BornDayCount — Discover Your Life in Numbers"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Date Difference Calculator — Days Between Dates | BornDayCount"/>
+<meta name="twitter:description" content="Calculate the exact time between two dates in years, months, days, weeks, hours and minutes. Free, private and instant in your browser."/>
+<meta name="twitter:image" content="https://jt648252-bot.github.io/borndaycount/og-image.svg"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jt648252-bot.github.io/borndaycount/"}, {"@type": "ListItem", "position": 2, "name": "Date Difference Calculator", "item": "https://jt648252-bot.github.io/borndaycount/date-difference/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Date Difference Calculator — BornDayCount", "url": "https://jt648252-bot.github.io/borndaycount/date-difference/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate the exact time between two dates in years, months, days, weeks, hours and minutes. Free, private and instant in your browser."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many days are between two dates?", "acceptedAnswer": {"@type": "Answer", "text": "Enter both dates in the Date Difference Calculator. It counts exact whole calendar days using UTC arithmetic, plus the years, months and days breakdown."}}, {"@type": "Question", "name": "What if I enter the dates in reverse order?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator swaps them automatically and tells you, showing the difference as a positive span."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="../" aria-label="BornDayCount home"><span class="logo-mark" aria-hidden="true">B</span><span class="brand">Born<span>Day</span>Count</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../age-calculator/">Age Calculator</a>
+      <a href="../birthday-countdown/">Birthday Countdown</a>
+      <a href="../life/">Life in Numbers</a>
+      <div class="nav-dropdown">
+        <button class="nav-drop-btn" id="toolsBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="toolsMenu">Tools <span class="chev" aria-hidden="true">&#9662;</span></button>
+        <div class="nav-drop-menu" id="toolsMenu" hidden>
+          <a href="../days-lived/">Days Lived</a>
+          <a href="../day-of-birth/">Day of Birth</a>
+          <a href="../compatibility/">Compatibility</a>
+          <a href="../date-difference/">Date Difference</a>
+          <a href="../next-birthday/">Next Birthday</a>
+          <a href="../card-maker/">Card Maker</a>
+          <a href="../birthday-facts/">Birthday Facts</a>
+        </div>
+      </div>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" aria-pressed="false">Dark mode</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="../">Home</a>
+    <a href="../age-calculator/">Age Calculator</a>
+    <a href="../birthday-countdown/">Birthday Countdown</a>
+    <a href="../life/">Life in Numbers</a>
+    <div class="nav-group-label" aria-hidden="true">More tools</div>
+    <a href="../days-lived/">Days Lived</a>
+    <a href="../day-of-birth/">Day of Birth</a>
+    <a href="../compatibility/">Compatibility</a>
+    <a href="../date-difference/">Date Difference</a>
+    <a href="../next-birthday/">Next Birthday</a>
+    <a href="../card-maker/">Card Maker</a>
+    <a href="../date-calculators/">Date Calculators</a>
+    <a href="../birthday-facts/">Birthday Facts</a>
+  </nav>
+</header>
+<div class="wrap">
+<main>
+<article class="subpage" id="page-date-difference">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Date Difference Calculator</li></ol></nav>
+  <div class="page-head"><h1>Date Difference Calculator</h1><p>The exact time between any two dates.</p></div>
+  <div class="direct-answer"><p><strong>To find the difference between two dates,</strong> enter a start and end date. You will get the calendar breakdown in years, months and days, plus exact total days and weeks.</p></div>
+  <form class="card tool-form" id="ddForm" novalidate>
+    <div class="row c2">
+      <div><label for="ddFrom">Start date</label><input type="date" id="ddFrom" required min="1900-01-01"/></div>
+      <div><label for="ddTo">End date</label><input type="date" id="ddTo" required min="1900-01-01"/></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-top:16px" type="submit">Calculate difference</button>
+    <p class="form-error" id="ddError" role="alert"></p>
+  </form>
+  <div class="result-box" id="ddResult">
+    <p class="summary-line" id="ddHeadline"></p>
+    <div class="kv-grid" id="ddGrid" style="margin-top:20px"></div>
+    <div class="note-box">The years / months / days breakdown is counted on the real calendar. Total days are exact (UTC date arithmetic). Total hours = total days &times; 24, shown for full 24-hour periods between the two dates.</div>
+  </div>
+</article><section class="block"><div class="block-head"><h2>Frequently asked questions</h2></div><div class="faq"><details><summary>How many days are between two dates?</summary><p>Enter both dates in the Date Difference Calculator. It counts exact whole calendar days using UTC arithmetic, plus the years, months and days breakdown.</p></details><details><summary>What if I enter the dates in reverse order?</summary><p>The calculator swaps them automatically and tells you, showing the difference as a positive span.</p></details></div></section><section class="block related-tools"><div class="block-head"><h2>Related tools</h2></div><div class="tools-grid"><a class="tool-card" href="../age-calculator/"><h3>Age Calculator</h3><p>Free age calculator: enter a date of birth to get your exact age in years, months and days, plus total weeks, days, hours, minutes and seconds.</p></a><a class="tool-card" href="../days-lived/"><h3>Days Lived Calculator</h3><p>How many days have you lived? Count exact days, weeks and months lived, and find your next 5,000-day milestone dates.</p></a><a class="tool-card" href="../next-birthday/"><h3>Next Birthday Finder</h3><p>Find your next birthday: the exact date, day of the week, days remaining and the age you will turn.</p></a><a class="tool-card" href="../day-of-birth/"><h3>Day of Birth Calculator</h3><p>What day of the week were you born? Enter your birth date for the weekday, zodiac sign, leap-year status, ISO week and calendar facts.</p></a></div></section>
+</main>
+<footer>
+  <nav aria-label="Site">
+    <a href="../about/">About Us</a>
+    <a href="../contact/">Contact</a>
+    <a href="../privacy/">Privacy Policy</a>
+    <a href="../terms/">Terms and Conditions</a>
+    <a href="../cookies/">Cookie Policy</a>
+    <a href="../disclaimer/">Disclaimer</a>
+    <a href="../faq/">FAQ</a>
+    <a href="../birthday-tools/">Birthday Tools</a>
+    <a href="../date-calculators/">Date Calculators</a>
+  </nav>
+  <p class="motto">Your Birthday. Your Age. Your Story.</p>
+  <p>BornDayCount — Discover Your Life in Numbers. Free online birthday, age, date and life-milestone calculators. Averages are used for heartbeats, breaths and sleep; your calendar and milestone dates are exact.</p>
+  <p>&copy; 2026 BornDayCount. All rights reserved.</p>
+</footer>
+</div>
+
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
